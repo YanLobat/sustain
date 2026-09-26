@@ -1,0 +1,27 @@
+# Cross-localization keyword fields
+#
+# The US storefront indexes MORE than just your en-US field. Adding secondary
+# locales to the same listing gives you extra indexed keyword fields that US
+# users are matched against — without shipping a translated app.
+#
+# HARD RULE 1: keywords only combine into phrases WITHIN one locale. A word in
+# en-US will never join a word in es-MX to form a two-word query. So each
+# locale's field must stand on its own, not be leftovers.
+#
+# HARD RULE 2: if you keep the same NAME and SUBTITLE text in every locale
+# (recommended — brand consistency), then EVERY locale's keyword field must
+# avoid those words. Already indexed via name/subtitle, in every locale:
+#   sustain, focus, stretch, back, neck, hip, mobility
+# None of the fields below repeat them.
+#
+# Format per field: 100 bytes max, commas, NO spaces after commas, singular
+# forms (Apple matches plurals automatically), no competitor brand names.
+
+## English (U.S.) — primary  [96 bytes]
+pomodoro,timer,break,reminder,desk,posture,work,routine,pain,relief,exercise,sitting,remote,home
+
+## Spanish (Mexico) — also indexed in the US storefront  [96 bytes]
+tech,rsi,ergonomic,spine,flexibility,wfh,burnout,shoulder,yoga,reset,stiff,chair,coder,developer
+
+## English (U.K.) — indexed in UK/AU/CA/IE etc.  [97 bytes]
+lower,upper,strain,office,programmer,screen,session,deep,workday,fix,injury,prevention,hybrid,sit

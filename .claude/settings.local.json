@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node -e:*)",
+      "Bash(xargs:*)",
+      "Bash(npx expo export:*)",
+      "Bash(npx expo prebuild:*)",
+      "Bash(export LANG=en_US.UTF-8:*)",
+      "Bash(export LC_ALL=en_US.UTF-8:*)",
+      "Bash(npx expo run:ios:*)",
+      "Bash(xcrun simctl listapps:*)",
+      "Bash(kill:*)",
+      "Bash(xcodebuild:*)",
+      "Bash(xcrun simctl install:*)",
+      "Bash(plutil:*)"
+    ]
+  }
+}
