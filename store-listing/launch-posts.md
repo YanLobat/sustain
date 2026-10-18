@@ -3,21 +3,28 @@
 Copy-paste ready posts for each channel.
 Customize [YOUR_LINK] before posting.
 
+Ground rules: describe only what ships today, say up front that the exercises
+are floor work, and name the price. HN and Reddit will check.
+
 ---
 
 ## Hacker News — Show HN
 
 **Title:**
-Show HN: Sustain – a focus timer with recovery protocols for developers
+Show HN: Sustain – a focus timer that ends every session with a 2-minute mobility break
 
 **Body:**
-I built this because I've had wrist/neck issues from long coding sessions and the existing apps (Pomodoro timers, meditation apps) don't understand how developers actually work.
+I've been a software engineer for 14 years, and I'm also a certified yoga instructor. After a run of long coding days left my neck and wrists complaining, I noticed my Pomodoro breaks were just me scrolling my phone.
 
-The core idea: different coding tasks need different session lengths. Code review ≠ deep debugging. So instead of one fixed timer, you pick a work mode (Code 50/5, Review 25/5, Debug Sprint 90/10) and when the session ends, you're routed directly into a guided recovery protocol — neck decompression, shoulder reset, wrist rehab, etc.
+Sustain is a focus timer (Code 50 / Review 25 / Debug Sprint 90 min) that, when the session ends, walks you through three follow-along exercises — about two minutes, each clip looping for 40 seconds so you can actually do it, not just watch it. I filmed all 18 exercises myself: neck & upper back, hips, and core.
 
-Built with React Native + Expo. Uses wall-clock math for the timer so it stays accurate even if your phone sleeps.
+Honest caveat: it's floor work — you need a mat and a bit of space. It's built for people working from home, not an open-plan office. Seated variants are on the list.
 
-Still a prototype — free tier has 2 protocols, Pro unlocks 4 more. Would love feedback on whether the work modes and protocol selection make sense.
+Tech: React Native + Expo, NativeWind, Zustand + MMKV. The timer uses wall-clock math plus a scheduled local notification, so it survives the phone sleeping or the app being killed, and picks the session back up on relaunch.
+
+Free tier rotates 6 exercises. Pro is a one-time $19.99 purchase (no subscription): all 18 exercises, on-demand zone breaks, streak tracking.
+
+What I'd love feedback on: are 50/25/90 the right defaults, and is 2 minutes long enough to feel worth it?
 
 [YOUR_LINK]
 
@@ -26,22 +33,24 @@ Still a prototype — free tier has 2 protocols, Pro unlocks 4 more. Would love 
 ## Reddit — r/SideProject
 
 **Title:**
-I built an app that combines Pomodoro timers with recovery protocols for developers (OSS, dark mode)
+I built a focus timer that makes you do a 2-minute mobility break after every session (filmed all 18 exercises myself)
 
 **Body:**
 Hey r/SideProject! Sharing my latest build: Sustain.
 
-The problem I'm solving: generic Pomodoro apps don't understand developer workflows, and "just take a break" advice doesn't tell you what to actually do during that break.
+The problem: generic Pomodoro apps give you a break but no idea what to do with it — so it turns into phone time.
 
 **What it does:**
-- Pick a work mode (Code/Review/Debug) with different session lengths
-- Timer runs, auto-routes to recovery protocol at the end
-- Protocols: neck release, shoulder reset, lower back, wrists, eyes, neural reset
-- Free 2 protocols, Pro unlocks all 6
+- Pick a work mode (Code 50 / Review 25 / Debug 90 min)
+- When the timer ends: three follow-along floor exercises, ~2 minutes
+- Zones: neck & upper back, hips, core
+- Free tier rotates 6 exercises; Pro ($19.99 one-time) unlocks all 18 + on-demand zone breaks
+
+Heads-up: it's real floor work (mat recommended), so it's best for WFH.
 
 **Tech stack:** React Native (Expo), NativeWind, Zustand + MMKV
 
-Would appreciate any feedback — especially on the session lengths. Are 50/5/25/5/90/10 the right defaults?
+Would appreciate feedback — especially on the session lengths and whether 2-minute breaks feel like enough.
 
 [YOUR_LINK]
 
@@ -50,42 +59,39 @@ Would appreciate any feedback — especially on the session lengths. Are 50/5/25
 ## Twitter/X Thread
 
 **Tweet 1:**
-I've been building this for myself after my wrist started acting up from long coding sessions.
+My Pomodoro breaks were just me scrolling my phone. My neck noticed.
 
-Today I'm sharing: Sustain — a focus timer with structured recovery protocols, built for developers 🧵
+So I built Sustain — a focus timer that ends every session with a 2-minute follow-along mobility break 🧵
 
 **Tweet 2:**
-The problem with existing Pomodoro apps: they give you a timer but don't account for WHAT you're working on.
+The problem with timers: they tell you WHEN to take a break, never WHAT to do in it.
 
-Debugging for 90 mins is different from reviewing PRs for 25 mins. Recovery needs differ too.
+And big stretching apps want 20 minutes. Between commits you have two.
 
 **Tweet 3:**
-So I built 3 work modes:
-• Code Mode: 50min work / 5min recovery
-• Review Mode: 25min / 5min
-• Debug Sprint: 90min / 10min
+3 work modes:
+• Code Mode — 50 min
+• Review Mode — 25 min
+• Debug Sprint — 90 min
 
-Each transitions automatically to a specific recovery protocol.
+When the timer ends → 3 follow-along exercises, 40 seconds each. Back to work.
 
 **Tweet 4:**
-Recovery protocols:
-→ Neck Release (5 min)
-→ Shoulder Reset (5 min)
-→ Lower Back Decompress (7 min)
-→ Wrist & Forearm Rehab (4 min)
-→ Eye Recovery (3 min)
-→ Neural Reset (10 min)
+18 exercises, filmed by me (engineer + yoga instructor):
+→ Neck & upper back
+→ Hips
+→ Core / full body
 
-Built for the specific damage desk work does.
+It's real floor work, not desk wiggles. Mat recommended — built for WFH.
 
 **Tweet 5:**
-The timer uses wall-clock math — not interval drift — so it stays accurate even when your phone sleeps or the app backgrounds.
+The timer uses wall-clock math + a scheduled notification — accurate when the phone sleeps, and it picks the session back up if the app gets killed.
 
 Small thing. Big difference.
 
 **Tweet 6:**
-Free tier: neck + shoulder protocols (the two most common developer pain points)
-Pro: all 6 protocols — $4.99/mo, $29.99/yr, or $49.99 lifetime
+Free: all modes, breaks rotate 6 exercises
+Pro: all 18 + on-demand zone breaks — $19.99 once, no subscription
 
 Built with React Native, NativeWind, Zustand.
 
@@ -98,25 +104,23 @@ If this resonates, RT helps more devs find it 🙏
 ## ProductHunt — Tagline
 
 **Tagline:**
-Recovery protocols for developers. Structured breaks that actually work.
+A focus timer that ends every session with a 2-minute mobility break.
 
 **Description:**
-You've optimized your IDE, your keyboard, your workflow. Now optimize your body.
+You've optimized your IDE, your keyboard, your workflow. Your breaks are still phone time.
 
-Sustain is a focus timer built specifically for developers — with guided recovery protocols for the neck, shoulders, back, wrists, and eyes.
+Sustain is a focus timer for developers: pick a work mode (Code / Review / Debug Sprint), and when it ends you're walked through three follow-along floor exercises for the neck, upper back, hips and core — about two minutes, then back to work.
 
-Pick a work mode (Code / Review / Debug Sprint), run your session, and get routed directly into a timed recovery protocol. No more "I should probably stretch" without knowing what to do.
-
-Free tier includes 2 protocols. Pro unlocks all 6.
+18 exercises filmed by an engineer who's also a yoga instructor. Free tier rotates 6; Pro is a one-time purchase.
 
 ---
 
 ## Dev.to Article Title Options
 
-1. "I built a Pomodoro app that actually understands how developers work"
-2. "Why I quit using generic timers and built recovery protocols into my workflow"
-3. "RSI prevention for programmers: a protocol-based approach to desk health"
-4. "The developer health app I wish existed before my wrist started hurting"
+1. "I built a Pomodoro app that tells you what to do with the break"
+2. "Why my breaks are now 2 minutes on the floor instead of 5 minutes on my phone"
+3. "Building a drift-proof background timer in React Native (that survives the app being killed)"
+4. "The developer mobility routine I wish I'd started before my neck started hurting"
 
 ---
 
@@ -124,18 +128,18 @@ Free tier includes 2 protocols. Pro unlocks all 6.
 
 Working on a side project that scratches my own itch.
 
-After a bad wrist flare-up during a long sprint, I realized: every developer tool I use is optimized for performance. My health routine is not.
+After a long stretch of heavy coding days, my neck and wrists started complaining — and I noticed my "breaks" were just more screen time.
 
-So I built Sustain — a focus timer that routes you into structured recovery protocols between coding sessions.
+So I built Sustain — a focus timer that routes you into a 2-minute follow-along mobility break between coding sessions.
 
-Not a generic meditation app. Not another Pomodoro clone. Something built specifically for the physical demands of desk work:
+Not a meditation app. Not another Pomodoro clone. Real floor mobility work, filmed by me (14 years in engineering, certified yoga instructor):
 
-✓ 3 work modes (Code / Review / Debug) with appropriate session lengths
-✓ 6 targeted recovery protocols: neck, shoulder, lower back, wrists, eyes, neural reset
+✓ 3 work modes (Code / Review / Debug) with different session lengths
+✓ 18 follow-along exercises for the neck, upper back, hips and core
 ✓ Wall-clock accurate timer that works even when your phone sleeps
-✓ Dark mode because of course
+✓ Free tier; Pro is a one-time purchase, no subscription
 
-Free tier available. Would love feedback from anyone dealing with RSI, neck strain, or eye fatigue from desk work.
+Would love feedback from anyone fighting desk stiffness while working from home.
 
 [YOUR_LINK]
 

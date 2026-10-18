@@ -74,9 +74,16 @@ The niche is **not empty**. Direct competitors, all shipping now:
 
 Two things this scan surfaced:
 
-**The good news:** none of them show a rating count yet ("not enough ratings
-to display"). This is a niche full of recent entrants and no incumbent. A
-well-executed listing can take share.
+**The good news:** none of the *desk-stretch* apps above show a rating count
+yet ("not enough ratings to display") — that sub-niche is recent entrants
+with no incumbent.
+
+**But the broader queries are owned.** Bend: Stretching & Flexibility
+(different app from "Bend: Desk Stretch") has ~90k positive ratings, charges
+around $13.99/mo, and ships a 4-minute "Posture Reset" for desk tightness.
+On `stretch`, `posture` and `back` you are ranking against Bend, not against
+the small apps. Win the long tail (`pomodoro` + `stretch`, `hip mobility`,
+`work from home`) first.
 
 **The uncomfortable news:** DeskCare explicitly sells "all exercises performed
 sitting, fully clothed, without mat or floor space" and already targets

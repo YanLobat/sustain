@@ -1,19 +1,27 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StatusBar, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { clsx } from 'clsx';
 import { WORK_MODES } from '@/constants/workModes';
-import { ZONE_LABELS, ZONE_SUBTITLES } from '@/constants/exercises';
+import { BREAK_MINUTES, ZONE_LABELS, ZONE_SUBTITLES } from '@/constants/exercises';
 import { useProStore } from '@/stores/useProStore';
 import { PaywallModal } from '@/components/PaywallModal';
 import { ActivityGrid } from '@/components/ActivityGrid';
-import { getTodayCount } from '@/hooks/useStreak';
+import { getCompletionCount, getStreakDates, getTodayCount } from '@/hooks/useStreak';
 import type { ExerciseZone } from '@/types';
 
 const ZONE_ORDER: ExerciseZone[] = ['neck', 'hips', 'core'];
+
+function loadStats() {
+  return {
+    todayCount: getTodayCount(),
+    completionCount: getCompletionCount(),
+    activeDays: getStreakDates(),
+  };
+}
 const ZONE_ICONS: Record<ExerciseZone, React.ComponentProps<typeof FontAwesome>['name']> = {
   neck: 'user',
   hips: 'arrows-h',
@@ -27,17 +35,28 @@ export default function DashboardScreen() {
   const [paywallVisible, setPaywallVisible] = useState(false);
 
   const selectedMode = WORK_MODES.find((m) => m.id === selectedModeId)!;
-  const [todayCount] = useState(() => getTodayCount());
+
+  // The dashboard stays mounted under the stack, so re-read the local log
+  // every time it comes back into view.
+  const [stats, setStats] = useState(loadStats);
+  useFocusEffect(
+    useCallback(() => {
+      setStats(loadStats());
+    }, []),
+  );
 
   const handleStartWork = () => {
     router.push({
       pathname: '/focus',
       params: {
         workMinutes: String(selectedMode.workMinutes),
-        breakMinutes: String(selectedMode.breakMinutes),
         modeLabel: selectedMode.label,
       },
     });
+  };
+
+  const handleTryNow = () => {
+    router.push({ pathname: '/break-video', params: { source: 'quick' } });
   };
 
   const handleZonePress = (zone: ExerciseZone) => {
@@ -68,7 +87,7 @@ export default function DashboardScreen() {
             <View className="flex-row items-center gap-1.5 bg-surface-overlay rounded-full px-3 py-1">
               <FontAwesome name="check-circle" size={10} color="#00FF88" />
               <Text className="text-white text-xs font-mono">
-                {todayCount} today
+                {stats.todayCount} today
               </Text>
             </View>
           </View>
@@ -76,6 +95,25 @@ export default function DashboardScreen() {
             System Status: Ready
           </Text>
         </View>
+
+        {/* First run — show the payoff before asking for a 25+ minute session */}
+        {stats.completionCount === 0 && (
+          <Pressable
+            onPress={handleTryNow}
+            accessibilityRole="button"
+            className="flex-row items-center rounded-2xl p-4 mb-8 border border-neon-green/40 bg-neon-green/10 active:opacity-80"
+          >
+            <View className="flex-1">
+              <Text className="text-white font-bold text-base">
+                New here? Try a {BREAK_MINUTES}-minute reset now
+              </Text>
+              <Text className="text-muted text-xs mt-1">
+                Three follow-along moves on the floor — this is what every break looks like.
+              </Text>
+            </View>
+            <FontAwesome name="play-circle" size={28} color="#00FF88" />
+          </Pressable>
+        )}
 
         {/* Work Mode Selector */}
         <View className="mb-6">
@@ -105,7 +143,7 @@ export default function DashboardScreen() {
                     {mode.label}
                   </Text>
                   <Text className="text-muted text-[10px] mt-1 font-mono">
-                    {mode.workMinutes}m / {mode.breakMinutes}m
+                    {mode.workMinutes} min
                   </Text>
                 </Pressable>
               );
@@ -116,16 +154,17 @@ export default function DashboardScreen() {
         {/* Start Button */}
         <Pressable
           onPress={handleStartWork}
+          accessibilityRole="button"
           className="bg-neon-green rounded-2xl py-5 items-center mb-10 active:opacity-80"
         >
           <View className="flex-row items-center gap-3">
             <FontAwesome name="play" size={16} color="#0A0A0F" />
             <Text className="text-surface font-bold text-lg">
-              Start Break
+              Start Focus
             </Text>
           </View>
           <Text className="text-surface/60 text-xs mt-1 font-mono">
-            {selectedMode.workMinutes} min deep work → {selectedMode.breakMinutes} min recovery
+            {selectedMode.workMinutes} min deep work → {BREAK_MINUTES}-min reset
           </Text>
         </Pressable>
 
@@ -153,6 +192,8 @@ export default function DashboardScreen() {
             <Pressable
               key={zone}
               onPress={() => handleZonePress(zone)}
+              accessibilityRole="button"
+              accessibilityLabel={`${ZONE_LABELS[zone]}${isPro ? '' : ' (Pro)'}`}
               className={clsx(
                 'flex-row items-center rounded-2xl p-4',
                 isPro ? 'bg-surface-overlay' : 'bg-surface-overlay/50',
@@ -198,7 +239,16 @@ export default function DashboardScreen() {
         </View>
 
         {/* Streak / Activity — Pro feature */}
-        <ActivityGrid locked={!isPro} onLockedPress={() => setPaywallVisible(true)} />
+        <ActivityGrid
+          activeDays={stats.activeDays}
+          locked={!isPro}
+          onLockedPress={() => setPaywallVisible(true)}
+        />
+
+        <Text className="text-muted/70 text-[11px] leading-4 text-center">
+          Sustain is not medical advice. If a movement causes pain, stop and
+          check with a physiotherapist or doctor.
+        </Text>
 
         {/* Dev Toggle (only in __DEV__) */}
         {__DEV__ && <DevProToggle />}

@@ -2,16 +2,20 @@ import { mmkv } from '@/stores/storage';
 import type { BreakSource, ExerciseZone, Tier } from '@/types';
 
 /**
- * The 18 filmed exercises, mapped to the 3 real anatomical zones they
- * actually cover. Each zone has 6 clips — 2 free, 4 Pro.
+ * The 18 filmed exercises, mapped to the 3 anatomical zones they cover.
+ * Each zone has 6 clips — 2 free, 4 Pro.
  *
- * NOTE: zone/tier assignment was made by eyeballing a still frame from each
- * clip — correct `zone` below if a video landed in the wrong bucket.
+ * Videos are HEVC re-encodes of the originals in `exerciseVideos/`
+ * (720p, CRF 28, no audio) — see README for the ffmpeg command.
  */
 export interface Exercise {
   id: string;
   zone: ExerciseZone;
   tier: Tier;
+  /** Shown on the break screen. */
+  name: string;
+  /** One-line form cue under the name. */
+  cue: string;
   source: number;
 }
 
@@ -29,31 +33,127 @@ export const ZONE_SUBTITLES: Record<ExerciseZone, string> = {
 
 export const EXERCISES: Exercise[] = [
   // Neck & Upper Back
-  { id: 'IMG_5657', zone: 'neck', tier: 'free', source: require('../exerciseVideos/IMG_5657.MOV') },
-  { id: 'IMG_5662', zone: 'neck', tier: 'free', source: require('../exerciseVideos/IMG_5662.MOV') },
-  { id: 'IMG_5652', zone: 'neck', tier: 'pro', source: require('../exerciseVideos/IMG_5652.MOV') },
-  { id: 'IMG_5658', zone: 'neck', tier: 'pro', source: require('../exerciseVideos/IMG_5658.MOV') },
-  { id: 'IMG_5647', zone: 'neck', tier: 'pro', source: require('../exerciseVideos/IMG_5647.MOV') },
-  { id: 'IMG_5654', zone: 'neck', tier: 'pro', source: require('../exerciseVideos/IMG_5654.MOV') },
+  {
+    id: 'IMG_5657', zone: 'neck', tier: 'free',
+    name: 'Sphinx',
+    cue: 'Forearms under shoulders, long neck — breathe into the upper back.',
+    source: require('../assets/videos/IMG_5657.mp4'),
+  },
+  {
+    id: 'IMG_5662', zone: 'neck', tier: 'free',
+    name: 'Puppy Stretch',
+    cue: 'Hips over knees, walk the hands forward, let the chest melt down.',
+    source: require('../assets/videos/IMG_5662.mp4'),
+  },
+  {
+    id: 'IMG_5652', zone: 'neck', tier: 'pro',
+    name: 'Kneeling T-Spine Rotation',
+    cue: 'Tall kneeling, hips still — turn slowly from the upper back.',
+    source: require('../assets/videos/IMG_5652.mp4'),
+  },
+  {
+    id: 'IMG_5658', zone: 'neck', tier: 'pro',
+    name: 'Seated Wall Slides',
+    cue: 'Arms in a W against the wall, slide up without arching the low back.',
+    source: require('../assets/videos/IMG_5658.mp4'),
+  },
+  {
+    id: 'IMG_5647', zone: 'neck', tier: 'pro',
+    name: 'Seated Rotation Reach',
+    cue: 'Sit tall, reach and rotate through the ribs, not the lower back.',
+    source: require('../assets/videos/IMG_5647.mp4'),
+  },
+  {
+    id: 'IMG_5654', zone: 'neck', tier: 'pro',
+    name: 'Side-Lying Open Book',
+    cue: 'On your side, open the top arm and follow it with your eyes.',
+    source: require('../assets/videos/IMG_5654.mp4'),
+  },
 
   // Hip Decompress
-  { id: 'IMG_5643', zone: 'hips', tier: 'free', source: require('../exerciseVideos/IMG_5643.MOV') },
-  { id: 'IMG_5648', zone: 'hips', tier: 'free', source: require('../exerciseVideos/IMG_5648.MOV') },
-  { id: 'IMG_5646', zone: 'hips', tier: 'pro', source: require('../exerciseVideos/IMG_5646.MOV') },
-  { id: 'IMG_5650', zone: 'hips', tier: 'pro', source: require('../exerciseVideos/IMG_5650.MOV') },
-  { id: 'IMG_5664', zone: 'hips', tier: 'pro', source: require('../exerciseVideos/IMG_5664.MOV') },
-  { id: 'IMG_5665', zone: 'hips', tier: 'pro', source: require('../exerciseVideos/IMG_5665.MOV') },
+  {
+    id: 'IMG_5643', zone: 'hips', tier: 'free',
+    name: 'Butterfly',
+    cue: 'Soles together, sit tall, let the knees drop. Breathe slowly.',
+    source: require('../assets/videos/IMG_5643.mp4'),
+  },
+  {
+    id: 'IMG_5648', zone: 'hips', tier: 'free',
+    name: 'Sumo Squat Hold',
+    cue: 'Feet wide, toes out — sink the hips and press the knees out.',
+    source: require('../assets/videos/IMG_5648.mp4'),
+  },
+  {
+    id: 'IMG_5646', zone: 'hips', tier: 'pro',
+    name: 'Half-Kneeling Hip Flexor',
+    cue: 'Tuck the pelvis, then shift forward until the front of the hip opens.',
+    source: require('../assets/videos/IMG_5646.mp4'),
+  },
+  {
+    id: 'IMG_5650', zone: 'hips', tier: 'pro',
+    name: 'Adductor Rock-Back',
+    cue: 'One leg out to the side, flat back — rock the hips back and forth.',
+    source: require('../assets/videos/IMG_5650.mp4'),
+  },
+  {
+    id: 'IMG_5664', zone: 'hips', tier: 'pro',
+    name: 'Prone Scorpion',
+    cue: 'Face down, arms wide — reach one foot up and across, slow and controlled.',
+    source: require('../assets/videos/IMG_5664.mp4'),
+  },
+  {
+    id: 'IMG_5665', zone: 'hips', tier: 'pro',
+    name: 'Pigeon',
+    cue: 'Front shin across, back leg long — fold forward over the front leg.',
+    source: require('../assets/videos/IMG_5665.mp4'),
+  },
 
   // Full Body Reboot (core & stability)
-  { id: 'IMG_5656', zone: 'core', tier: 'free', source: require('../exerciseVideos/IMG_5656.MOV') },
-  { id: 'IMG_5653', zone: 'core', tier: 'free', source: require('../exerciseVideos/IMG_5653.MOV') },
-  { id: 'IMG_5649', zone: 'core', tier: 'pro', source: require('../exerciseVideos/IMG_5649.MOV') },
-  { id: 'IMG_5651', zone: 'core', tier: 'pro', source: require('../exerciseVideos/IMG_5651.MOV') },
-  { id: 'IMG_5655', zone: 'core', tier: 'pro', source: require('../exerciseVideos/IMG_5655.MOV') },
-  { id: 'IMG_5663', zone: 'core', tier: 'pro', source: require('../exerciseVideos/IMG_5663.MOV') },
+  {
+    id: 'IMG_5656', zone: 'core', tier: 'free',
+    name: 'Kneeling Forearm Plank',
+    cue: 'Forearms under shoulders, knees down — brace the belly, long spine.',
+    source: require('../assets/videos/IMG_5656.mp4'),
+  },
+  {
+    id: 'IMG_5653', zone: 'core', tier: 'free',
+    name: 'Cat-Cow',
+    cue: 'On hands and knees, round and arch the spine with your breath.',
+    source: require('../assets/videos/IMG_5653.mp4'),
+  },
+  {
+    id: 'IMG_5649', zone: 'core', tier: 'pro',
+    name: 'Copenhagen Side Plank',
+    cue: 'Top leg on the chair, lift the hips and hold. Switch sides halfway.',
+    source: require('../assets/videos/IMG_5649.mp4'),
+  },
+  {
+    id: 'IMG_5651', zone: 'core', tier: 'pro',
+    name: 'Bear Hold',
+    cue: 'Knees hover an inch off the floor, flat back, breathe.',
+    source: require('../assets/videos/IMG_5651.mp4'),
+  },
+  {
+    id: 'IMG_5655', zone: 'core', tier: 'pro',
+    name: 'Dead Bug',
+    cue: 'Low back pressed down — lower the opposite arm and leg slowly.',
+    source: require('../assets/videos/IMG_5655.mp4'),
+  },
+  {
+    id: 'IMG_5663', zone: 'core', tier: 'pro',
+    name: 'Glute Bridge',
+    cue: 'Drive through the heels, lift the hips, squeeze at the top.',
+    source: require('../assets/videos/IMG_5663.mp4'),
+  },
 ];
 
 export const VIDEOS_PER_BREAK = 3;
+/** Follow-along time per exercise — the clip loops until it runs out. Long
+ * enough to get down on the mat and hold, and to see the longest (~39s)
+ * clip play through at least once. */
+export const EXERCISE_SECONDS = 40;
+/** Whole break, rounded for copy: "2-min reset". */
+export const BREAK_MINUTES = Math.round((VIDEOS_PER_BREAK * EXERCISE_SECONDS) / 60);
 export const FREE_EXERCISES = EXERCISES.filter((e) => e.tier === 'free');
 
 /** Fisher–Yates shuffle — does not mutate the input array. */
@@ -67,9 +167,10 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 /**
- * No-repeat "deck" per pool (auto / each zone), persisted in MMKV.
+ * No-repeat "deck" per pool (free auto / Pro auto / each zone), persisted in
+ * MMKV.
  *
- * Each pool only has 6 clips and a break deals 3, so a literal "no repeats
+ * The free and zone pools only have 6 clips and a break deals 3, so a literal "no repeats
  * for 3 sessions" is mathematically impossible (6 ÷ 3 = 2) — there just
  * aren't 9 distinct clips to hand out. What we *can* guarantee, and do:
  *   - Session 1 and 2 are dealt from one shuffle of the full 6-clip pool,
@@ -130,21 +231,25 @@ function freshDeck(poolIds: string[], avoidLeadingSet: string[]): string[] {
 
 /**
  * Pick the video pool for a break.
- *  - `auto` (post-work-timer break, always free): the 6 free clips.
  *  - `zone` (Quick Targeted Relief, Pro-only): that zone's 6 clips.
+ *  - `auto` / `quick`: the 6 free clips — or all 18 for Pro, so the main
+ *    work → break loop is where a Pro purchase actually shows up.
  * Draws from a persisted no-repeat deck (see above) rather than a fresh
  * independent random pick every time.
  */
 export function pickBreakVideos(
   source: BreakSource,
-  zone?: ExerciseZone,
-): number[] {
-  const pool =
-    source === 'zone' && zone
-      ? EXERCISES.filter((e) => e.zone === zone)
+  zone: ExerciseZone | undefined,
+  isPro: boolean,
+): Exercise[] {
+  const isZone = source === 'zone' && zone;
+  const pool = isZone
+    ? EXERCISES.filter((e) => e.zone === zone)
+    : isPro
+      ? EXERCISES
       : FREE_EXERCISES;
   const poolIds = pool.map((e) => e.id);
-  const poolKey = source === 'zone' && zone ? `zone:${zone}` : 'auto';
+  const poolKey = isZone ? `zone:${zone}` : isPro ? 'auto:pro' : 'auto';
   const byId = new Map(pool.map((e) => [e.id, e]));
 
   let deck = loadDeck(poolKey);
@@ -166,7 +271,7 @@ export function pickBreakVideos(
   deck.cursor += VIDEOS_PER_BREAK;
   saveDeck(poolKey, deck);
 
-  return dealt.map((id) => byId.get(id)!.source);
+  return dealt.map((id) => byId.get(id)!);
 }
 
 export const ENCOURAGEMENTS: string[] = [

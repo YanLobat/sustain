@@ -4,7 +4,6 @@ const KEY = 'last_work_mode';
 
 export interface LastWorkMode {
   workMinutes: string;
-  breakMinutes: string;
   modeLabel: string;
   [key: string]: string;
 }
@@ -21,7 +20,9 @@ export function getLastWorkMode(): LastWorkMode | null {
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed.workMinutes === 'string') return parsed;
+    if (parsed && typeof parsed.workMinutes === 'string') {
+      return { workMinutes: parsed.workMinutes, modeLabel: parsed.modeLabel ?? 'Focus Mode' };
+    }
     return null;
   } catch {
     return null;

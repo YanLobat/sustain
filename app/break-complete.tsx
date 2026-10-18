@@ -30,7 +30,8 @@ export default function BreakCompleteScreen() {
   };
 
   const handleDashboard = () => {
-    router.replace('/');
+    // Pop back to the existing dashboard rather than stacking a new one.
+    router.dismissTo('/');
   };
 
   return (

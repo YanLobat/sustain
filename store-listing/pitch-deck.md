@@ -1,14 +1,17 @@
 # SUSTAIN — Pitch Deck
 ### Ekintzaile 2026 · Bizkaia
 
+> Before submitting: every `[cite]` needs a real source or the claim goes.
+> Anything described as "Now" must be visible in the live demo behind the QR code.
+
 ---
 
 ## Slide 1 — Title
 
 # SUSTAIN
-## The Bio-Engineering Protocol for Tech Professionals
+## Micro-mobility breaks for people who code all day
 
-*Preventing RSI, back pain, and burnout through AI-driven somatic interventions.*
+*A focus timer that ends every work session with a 2-minute, expert-designed mobility break.*
 
 ---
 
@@ -20,27 +23,31 @@ Sopela, Bizkaia
 
 ## Slide 2 — The Problem
 
-# The Tech Industry's Hidden Pandemic
+# Desk work breaks bodies — and breaks don't fix it
 
-- **Physical Decay** — 70% of software engineers suffer from chronic back pain or RSI due to prolonged sitting
-- **Cognitive Burnout** — Continuous 8+ hour sessions destroy the Default Mode Network (DMN), leading to severe burnout and focus loss
-- **The Cost** — Companies lose millions annually in sick leaves and decreased productivity
-- **The Flaw** — Existing Pomodoro apps just beep. Fitness apps are too long and not built for desk workers
+- **Physical cost** — Neck, upper-back, hip and wrist complaints are widespread among people doing prolonged computer work [cite]
+- **Cognitive cost** — Long unbroken sessions drive fatigue and loss of focus; short movement breaks help [cite]
+- **The cost for employers** — Musculoskeletal problems are a leading cause of sick leave in Europe [cite: e.g. EU-OSHA]
+- **The gap** — Pomodoro apps tell you *when* to break, never *what* to do. Stretching apps want 20 minutes. Break reminders on the desktop just dim the screen
 
 ---
 
 ## Slide 3 — The Solution
 
-# Intelligent Micro-Interventions at the Desk
+# Guided micro-breaks, built into the workday
 
-**SUSTAIN** is a cross-platform (Desktop + Mobile) application that enforces critical bio-maintenance breaks.
+### Now — iOS app (live MVP)
 
-### How it works
+1. **Work modes** — Code (50 min), Review (25 min), Debug Sprint (90 min), with a drift-proof background timer
+2. **Automatic break routing** — when the session ends, a notification leads straight into the break
+3. **Follow-along mobility** — 3 exercises × 40 s from a library of 18 filmed floor exercises (neck & upper back, hips, core), designed by a certified instructor
+4. **Freemium** — free tier rotates 6 exercises; Pro is a one-time purchase
 
-1. **Smart Tracking** — Monitors work sessions and idle time
-2. **Hard Intervention** — Blocks the screen (kiosk mode) to enforce a mandatory 5-minute break
-3. **Targeted Somatic Therapy** — Expert-curated protocols based on Anatomy Trains & myofascial release, targeting neck, wrists, and eyes
-4. **Neural Reset** — Integrates Autogenic Training (NSDR) for rapid cognitive recovery
+### Next — funded by this grant
+
+- **Desktop companion (macOS first)** — detects work sessions on the laptop and enforces the break (screen lock / kiosk-style), handing the exercise off to the phone
+- **Seated & standing variants** for office workers, plus on-screen cues and audio coaching
+- **Breathing / NSDR resets** as a second break type for cognitive recovery
 
 ---
 
@@ -49,8 +56,8 @@ Sopela, Bizkaia
 # The Founder-Market Fit
 
 - **14 Years in Tech** — Senior/Lead Engineer across high-load Fintech startups. I know the pain and the workflow firsthand
-- **Certified Somatic Expert** — Certified Hot Yoga 36 Instructor with 5+ years studying Anatomy Trains and Thai massage techniques
-- **Technical Capability** — MVP already built (React Native / Electron / TypeScript) single-handedly. No external CTO needed to start
+- **Certified Somatic Expert** — Certified Hot Yoga 36 Instructor with 5+ years studying Anatomy Trains and Thai massage techniques. I designed and filmed every exercise in the app
+- **Technical Capability** — iOS MVP built single-handedly (React Native / Expo / TypeScript), with in-app purchases and background timing. No external CTO needed
 
 ---
 
@@ -58,14 +65,15 @@ Sopela, Bizkaia
 
 # A Global B2C & B2B Opportunity
 
-### B2C — Direct to Developer
-- Targeting **30M+ software developers** globally
-- Freemium model with **$49.99 Lifetime Pro License** — aligned with how developers actually buy software
+### B2C — Direct to Developer (now)
+- Targeting **30M+ software developers** globally [cite]
+- Freemium with a **one-time Pro Lifetime purchase** — aligned with how developers actually buy software
+- Positioning: *real mobility, not desk wiggles* — differentiated from generic stretching apps and screen-dimming break timers
 
-### B2B — Corporate Wellness
-- Fleet licenses for HR departments of tech companies
-- **$30 / seat / year** as a preventative healthcare perk
-- TAM: corporate wellness software market projected at **$94B by 2026**
+### B2B — Corporate Wellness (later — requires accounts, admin and reporting)
+- Team licenses for HR departments of tech companies as a preventive-health perk
+- Indicative **$30 / seat / year**, to be validated with pilot customers
+- Corporate wellness market size [cite with year and source]
 
 ---
 
@@ -79,8 +87,9 @@ Sopela, Bizkaia
 
 | Area | Purpose |
 |------|---------|
-| Consulting & Design | Top-tier UI/UX to finalize the Cyberpunk/Engineering aesthetic |
-| Content Production | Professional filming & animation of biomechanical exercises |
+| Product | Desktop companion (enforced breaks), seated/standing exercise variants |
+| Content Production | Professional filming, on-screen cues and audio coaching for every exercise |
+| Consulting & Design | UI/UX polish of the Cyberpunk/Engineering aesthetic |
 | Legal & Launch | Formation of SL in Bizkaia, IP protection, Go-To-Market strategy |
 
 ---
@@ -90,7 +99,7 @@ Sopela, Bizkaia
 # Let's Refactor Developer Health
 
 **[QR Code — Live MVP Demo]**
-*30-second Loom: working app on iPhone*
+*30-second Loom: working app on iPhone — timer → notification → follow-along break*
 
 ---
 

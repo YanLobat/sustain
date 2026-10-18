@@ -1,74 +1,76 @@
 # Sustain
 
-> Recovery protocols for developers. Timed work cycles with structured physical recovery — built for people who spend 6+ hours a day at a computer.
+> A focus timer that makes you move. Timed deep-work sessions, each followed by a 2-minute follow-along floor mobility break — built for developers who work from home.
 
-**[Download on App Store](#)** · **[Get it on Google Play](#)** · **[Website](#)**
+**[Download on App Store](#)** · **[Website](#)**
 
 ---
 
 ## The Problem
 
-If you're a software developer, you already know: neck pain from monitor staring, wrist strain from keyboard and mouse, lower back compression from sitting, eye fatigue from screens, and mental exhaustion from context-switching.
+If you write code for a living, you know the pattern: hours in the chair, stiff neck and upper back, tight hips, and breaks that turn into scrolling your phone.
 
-Generic "take a break" advice doesn't help. Generic Pomodoro timers give you a countdown but no guidance. Meditation apps are for everyone, not specifically for what desk work does to your body.
+Generic Pomodoro timers give you a countdown but no idea what to do with the break. Big stretching apps are built for a 20-minute session on the weekend, not for a two-minute reset between commits.
 
 ## What This App Does
 
-**Sustain** combines a work-mode timer with a library of targeted physical recovery protocols, automatically routing you from a deep work session into the right recovery sequence.
+**Sustain** pairs a work-mode timer with a library of filmed mobility exercises. When the timer ends, it walks you through three follow-along moves — about two minutes — and then sends you back to work.
+
+This is **real mobility work on the floor, not desk wiggles.** You'll want a mat and a bit of floor space, which makes it a fit for home and hybrid setups more than open-plan offices.
 
 ### Work Modes
 
-| Mode | Work Session | Recovery | Best For |
-|------|-------------|----------|----------|
-| Code Mode | 50 min | 5 min | General development |
-| Review Mode | 25 min | 5 min | Code review, planning |
-| Debug Sprint | 90 min | 10 min | Deep debugging |
+| Mode | Work Session | Best For |
+|------|-------------|----------|
+| Code Mode | 50 min | General development |
+| Review Mode | 25 min | Code review, planning |
+| Debug Sprint | 90 min | Deep debugging |
 
-### Recovery Protocol Library
+Every mode ends in the same 2-minute reset: 3 exercises × 40 seconds, each clip looping while you follow along.
 
-| Protocol | Duration | Target | Tier |
-|----------|----------|--------|------|
-| Neck Release | 5 min | Cervical spine decompression | Free |
-| Shoulder Reset | 5 min | Desk posture reversal | Free |
-| Lower Back Decompress | 7 min | Spinal deload sequence | Pro |
-| Wrist & Forearm Rehab | 4 min | RSI prevention | Pro |
-| Eye Recovery | 3 min | Enhanced 20-20-20 | Pro |
-| Neural Reset | 10 min | Autogenic training | Pro |
+### Exercise Library
+
+18 filmed exercises across three zones, 6 per zone:
+
+| Zone | Focus | Free | Pro |
+|------|-------|------|-----|
+| Desk Neck & Upper Back | Neck, shoulders, thoracic spine | 2 | 4 |
+| Hip Decompress | Hips after hours in a chair | 2 | 4 |
+| Full Body Reboot | Core stability + a mix of everything | 2 | 4 |
 
 ---
 
 ## Who This Is For
 
-- Software engineers with neck or shoulder pain from desk work
-- Developers trying to prevent RSI (repetitive strain injury) from keyboard use
-- Remote workers who want structured recovery built into their workflow
-- Anyone doing 6+ hour coding sessions without planned physical breaks
-- Tech professionals who want a focus timer that understands their work patterns
+- Developers and other desk workers who spend 6+ hours a day at a computer
+- People who work from home (or can grab a patch of floor) and want breaks that actually move the body
+- Anyone whose Pomodoro breaks currently turn into phone scrolling
+
+Sustain is not medical advice. If a movement causes pain, stop and check with a physiotherapist or doctor.
 
 ---
 
 ## Key Features
 
 - **Work mode selector** — three session lengths matched to common developer tasks
-- **Automatic recovery routing** — timer completes → recovery protocol starts immediately
-- **Drift-resistant timer** — uses wall-clock math, stays accurate when phone sleeps or app backgrounds
-- **Haptic feedback + local notifications** — notified at session end even if you alt-tabbed
-- **Keep-awake during sessions** — screen stays on through your recovery protocol
-- **Dark mode throughout** — built for developer aesthetics
-- **Freemium model** — free tier with 2 protocols, Pro unlocks all 6
+- **Automatic break routing** — timer completes → notification → three follow-along exercises
+- **Follow-along player** — each clip loops for 40 seconds with a countdown; pause, rewind or skip anytime
+- **No-repeat rotation** — consecutive breaks never deal the exact same set of exercises
+- **Drift-resistant timer** — uses wall-clock math, stays accurate when the phone sleeps; a session interrupted by the app being closed is picked back up on the next launch
+- **Local notifications + haptics** — the break finds you even if you're heads-down on your laptop
+- **Try before you commit** — first-time users can run a 2-minute reset right away, no timer needed
+- **No account, no tracking** — everything is stored on the device
 
 ---
 
 ## Pricing
 
-| Plan | Price | Notes |
+| Plan | Price | What you get |
 |------|-------|-------|
-| Free | $0 | Neck Release + Shoulder Reset forever |
-| Monthly | $4.99/mo | Cancel anytime |
-| Annual | $29.99/yr | ~50% off monthly |
-| Lifetime | $49.99 | One-time, yours forever |
+| Free | $0 | All work modes; breaks rotate 6 exercises (2 per zone) |
+| Pro Lifetime | $19.99 one-time | All 18 exercises in every break, on-demand zone breaks (Neck / Hips / Full Body), recovery streak tracking |
 
-"Unlock full recovery for the price of one massage."
+No subscription. The price shown in the app always comes from the App Store in your local currency.
 
 ---
 
@@ -78,9 +80,11 @@ Generic "take a break" advice doesn't help. Generic Pomodoro timers give you a c
 - **expo-router** for file-based navigation
 - **NativeWind** (Tailwind CSS for React Native)
 - **Zustand + MMKV** for persistent state
+- **expo-video** for the exercise player
 - **expo-notifications** for session-end alerts
 - **expo-haptics** for physical feedback
-- **expo-keep-awake** to hold the screen during recovery
+- **expo-keep-awake** to hold the screen during a session
+- **RevenueCat** (`react-native-purchases`) for the Lifetime in-app purchase
 
 ---
 
@@ -101,6 +105,29 @@ cd sustain
 npm install
 ```
 
+### Purchases
+
+RevenueCat keys are injected by `app.config.js` from environment variables:
+
+- **Local dev** — put the Test Store key (`test_…`) in `.env.development.local` (git-ignored) as `REVENUECAT_IOS_API_KEY` / `REVENUECAT_ANDROID_API_KEY`. Only `expo start` / `expo run` read it.
+- **Everything else** (EAS builds, `eas update`) — the App Store key (`appl_…`) is the default in `app.config.js`. It's RevenueCat's public SDK key, safe to ship.
+
+A Test Store key only works in Debug builds: the SDK crashes any Release build (TestFlight included) configured with one, so the app refuses to use it outside `__DEV__`. Dashboard setup the code relies on is in `constants/revenueCat.ts`.
+
+Without a key, **dev builds** use a local mock purchase flow (plus a `[DEV] Toggle Pro` switch on the dashboard). **Release builds** refuse to purchase instead of unlocking Pro for free.
+
+### Exercise videos
+
+Originals live in `exerciseVideos/` (not bundled). The app ships HEVC re-encodes from `assets/videos/` — about 10× smaller with no visible loss (VMAF ≈ 92). To add or replace a clip:
+
+```bash
+ffmpeg -i exerciseVideos/IMG_XXXX.MOV -map 0:v:0 -an \
+  -c:v libx265 -preset slow -crf 28 -tag:v hvc1 -pix_fmt yuv420p \
+  -movflags +faststart -map_metadata -1 assets/videos/IMG_XXXX.mp4
+```
+
+Then add an entry (zone, tier, name, cue) to `constants/exercises.ts`.
+
 ### Run locally (on a connected device)
 
 ```bash
@@ -110,6 +137,8 @@ npx expo run:ios --device
 # Android (requires Android Studio or ADB)
 npx expo run:android --device
 ```
+
+The `ios/` folder is generated and git-ignored. After changing `app.json`, regenerate it with `npx expo prebuild --clean -p ios`.
 
 ### Build with EAS (cloud build, no local toolchain needed)
 
@@ -134,24 +163,27 @@ npx expo start --clear
 
 ## Roadmap
 
-- [ ] Voice-over audio coaching for each protocol
-- [ ] Video guidance library
-- [ ] Session streak tracking + analytics
-- [ ] Apple Health / Google Fit integration
-- [ ] Custom protocol builder
-- [ ] Apple Watch companion app
+- [ ] Exercise names and one-line cues on screen, then audio coaching
+- [ ] Seated / standing variants for office use
+- [ ] Custom work intervals
+- [ ] "5 more minutes" snooze straight from the notification
+- [ ] Live Activity countdown on the lock screen
+- [ ] Mac menu bar companion that starts the break from your laptop
+- [ ] Apple Health integration
 
 ---
 
 ## Contributing
 
-Issues and PRs welcome. If you're a developer with RSI experience, physio background, or product feedback — open an issue.
+Issues and PRs welcome. If you're a developer with desk-related pain, a physio background, or product feedback — open an issue.
 
 ---
 
 ## License
 
-MIT
+Source code: MIT.
+
+The exercise videos (`exerciseVideos/`) and store assets are **not** covered by the MIT license — all rights reserved by the author.
 
 ---
 

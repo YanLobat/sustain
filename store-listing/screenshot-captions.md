@@ -1,30 +1,32 @@
 # Screenshot Captions
 
-5 screenshots required for both App Store and Google Play.
+5 screenshots required for both App Store and Google Play (iPhone only — `supportsTablet` is off).
 Shoot on a dark background. Use the app's own dark UI — no need for device frames.
 Overlay text in Space Mono or similar monospace font with neon green (#00FF88) accent.
 
-## Screenshot 1 — Dashboard
-**Screen:** app/(tabs)/index.tsx (Dashboard with work mode selector)
+Every caption must be true of the current build. If a screen changes, re-shoot it.
+
+## Screenshot 1 — Follow-along break (lead with the payoff)
+**Screen:** `app/break-video.tsx` (exercise playing, countdown and progress bars visible)
+**Caption:** "Real mobility. Not desk wiggles."
+**Overlay sub-text:** "3 follow-along floor exercises · 2 minutes"
+
+## Screenshot 2 — Dashboard
+**Screen:** `app/index.tsx` (work mode selector + Start Focus)
 **Caption:** "Pick your mode. Code. Review. Debug."
-**Overlay sub-text:** "Work mode selector built for how developers actually work"
+**Overlay sub-text:** "50 · 25 · 90 minute deep-work sessions"
 
-## Screenshot 2 — Focus Timer
-**Screen:** app/focus.tsx (large countdown timer, running)
+## Screenshot 3 — Focus Timer
+**Screen:** `app/focus.tsx` (large countdown, running)
 **Caption:** "Deep work without the damage."
-**Overlay sub-text:** "Drift-resistant timer. Haptic alerts. Automatic recovery routing."
+**Overlay sub-text:** "Drift-resistant timer. Notification + haptics when it's time to move."
 
-## Screenshot 3 — Protocol Library
-**Screen:** app/(tabs)/protocols.tsx (full list, mix of free + locked)
-**Caption:** "6 recovery protocols. Structured. Repeatable. Effective."
-**Overlay sub-text:** "Neck · Shoulder · Back · Wrist · Eyes · Neural Reset"
+## Screenshot 4 — Zone breaks
+**Screen:** `app/index.tsx` scrolled to Quick Targeted Relief (Pro state, all three zones)
+**Caption:** "Stiff right now? Pick a zone."
+**Overlay sub-text:** "Neck & upper back · Hips · Full body — 18 filmed exercises"
 
-## Screenshot 4 — Recovery Player
-**Screen:** app/player/[id].tsx (timer running, protocol title visible)
-**Caption:** "Guided recovery between every session."
-**Overlay sub-text:** "Audio coaching and video guidance — coming soon"
-
-## Screenshot 5 — Paywall / Pro Upgrade
-**Screen:** components/PaywallModal.tsx (modal open, pricing visible)
-**Caption:** "Pro for the price of one massage."
-**Overlay sub-text:** "Lifetime · Annual · Monthly — cancel anytime"
+## Screenshot 5 — Pro
+**Screen:** `components/PaywallModal.tsx` (modal open)
+**Caption:** "One payment. No subscription."
+**Overlay sub-text:** "All 18 exercises · zone breaks · streak tracking"

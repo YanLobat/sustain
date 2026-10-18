@@ -56,8 +56,14 @@ export function useStreak() {
   return { completions, todayCount, recordCompletion };
 }
 
+/** Total breaks ever completed — 0 means the user hasn't tried one yet. */
+function loadCompletionCount(): number {
+  return loadCompletions().length;
+}
+
 export {
   todayKey as getTodayKey,
   loadStreakDates as getStreakDates,
   loadTodayCount as getTodayCount,
+  loadCompletionCount as getCompletionCount,
 };

@@ -16,7 +16,8 @@ import {
 // App Store server notifications are configured.
 // ---------------------------------------------------------------------------
 export const RC_PRODUCTS = {
-  LIFETIME: 'sustain_pro_lifetime_4999',
+  // Must match the non-consumable's Product ID in App Store Connect.
+  LIFETIME: 'com.yanlavryushev.sustain.pro.lifetime',
 } as const;
 
 export type RCProductId = (typeof RC_PRODUCTS)[keyof typeof RC_PRODUCTS];
@@ -39,12 +40,18 @@ interface ProState {
   activeProductId: RCProductId | null;
   /** Whether the RevenueCat SDK has finished its one-time configure() call. */
   rcInitialized: boolean;
+  /** Localized Lifetime price from the store ("19,99 €"), once offerings load. */
+  lifetimePrice: string | null;
+  /** The last offerings fetch came back without a Lifetime product. */
+  lifetimePriceUnavailable: boolean;
 
   // Actions
   purchasePro: (productId: RCProductId) => Promise<PurchaseResult>;
   restorePurchases: () => Promise<boolean>;
   /** Call once on app startup. No-ops if no RevenueCat key is configured. */
   initRevenueCat: () => Promise<void>;
+  /** (Re)fetch the Lifetime price — the paywall retries it on open. */
+  loadLifetimePrice: () => Promise<void>;
   /** Escape hatch for dev/testing — toggle entitlement without purchase flow. */
   _devSetPro: (value: boolean) => void;
 }
@@ -63,6 +70,16 @@ function applyCustomerInfo(
   });
 }
 
+/**
+ * The local mock only ever runs in dev builds. A release build without a
+ * RevenueCat key must fail closed — otherwise "Upgrade" hands out Pro for free.
+ */
+function assertMockAllowed() {
+  if (!__DEV__) {
+    throw new Error('Purchases are unavailable right now. Please try again later.');
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Store implementation
 // ---------------------------------------------------------------------------
@@ -73,6 +90,8 @@ export const useProStore = create<ProState>()(
       purchasedAt: null,
       activeProductId: null,
       rcInitialized: false,
+      lifetimePrice: null,
+      lifetimePriceUnavailable: false,
 
       initRevenueCat: async () => {
         if (!isRevenueCatConfigured || get().rcInitialized) return;
@@ -90,6 +109,19 @@ export const useProStore = create<ProState>()(
         } finally {
           set({ rcInitialized: true });
         }
+        await get().loadLifetimePrice();
+      },
+
+      loadLifetimePrice: async () => {
+        if (!isRevenueCatConfigured || !get().rcInitialized) return;
+        try {
+          const offerings = await Purchases.getOfferings();
+          const price = offerings.current?.lifetime?.product.priceString ?? null;
+          set({ lifetimePrice: price, lifetimePriceUnavailable: price === null });
+        } catch (err) {
+          console.warn('[RevenueCat] offerings failed', err);
+          set({ lifetimePriceUnavailable: true });
+        }
       },
 
       purchasePro: async (productId) => {
@@ -97,8 +129,9 @@ export const useProStore = create<ProState>()(
           const offerings = await Purchases.getOfferings();
           const lifetimePackage = offerings.current?.lifetime;
           if (!lifetimePackage) {
-            throw new Error(
-              'No Lifetime package configured on the RevenueCat "default" offering.',
+            throw Object.assign(
+              new Error('No Lifetime package configured on the RevenueCat "default" offering.'),
+              { code: 'no-lifetime-package' },
             );
           }
           const { customerInfo } = await Purchases.purchasePackage(lifetimePackage);
@@ -109,9 +142,10 @@ export const useProStore = create<ProState>()(
         }
 
         // -------------------------------------------------------------
-        // Mock fallback — used until a RevenueCat API key is configured.
-        // Simulates a 1.5s delay and always succeeds.
+        // Mock fallback — dev builds only, until a RevenueCat API key is
+        // configured. Simulates a 1.5s delay and always succeeds.
         // -------------------------------------------------------------
+        assertMockAllowed();
         await new Promise((r) => setTimeout(r, 1500));
 
         const now = new Date().toISOString();
@@ -128,6 +162,7 @@ export const useProStore = create<ProState>()(
         }
 
         // Mock restore — no server to check, so there's nothing to restore.
+        assertMockAllowed();
         await new Promise((r) => setTimeout(r, 1000));
         return false;
       },

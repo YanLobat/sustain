@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Modal,
   View,
   Text,
   Pressable,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
+import Purchases, { PURCHASES_ERROR_CODE } from 'react-native-purchases';
 import { usePurchases, PRODUCT_CATALOG } from '@/hooks/usePurchases';
 
 interface PaywallModalProps {
@@ -15,21 +17,90 @@ interface PaywallModalProps {
 
 const PRO_FEATURES = [
   'Targeted zone breaks — pick Neck, Hips, or Full Body on demand',
-  'All 18 recovery videos (free tier cycles 6)',
-  'Custom work/break intervals — not just 50/25/90',
+  'All 18 exercises in every break (free rotates 6)',
   'Recovery streak tracking',
 ];
 
+/** RevenueCat reports a dismissed payment sheet as an error — that's not a failure. */
+function isUserCancelled(err: unknown): boolean {
+  const e = err as { code?: string; userCancelled?: boolean | null } | null;
+  return (
+    e?.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR ||
+    e?.userCancelled === true
+  );
+}
+
+/**
+ * RevenueCat's raw messages are written for developers ("There is an issue
+ * with your configuration…"). Show those only in dev builds.
+ */
+function errorMessage(err: unknown): string {
+  const e = err as { code?: string; message?: string } | null;
+  if (__DEV__ && e?.message) return e.message;
+  switch (e?.code) {
+    case PURCHASES_ERROR_CODE.NETWORK_ERROR:
+    case PURCHASES_ERROR_CODE.OFFLINE_CONNECTION_ERROR:
+      return 'No connection. Check your internet and try again.';
+    case PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR:
+      return 'Your payment is pending approval. Pro unlocks as soon as it goes through.';
+    case PURCHASES_ERROR_CODE.PURCHASE_NOT_ALLOWED_ERROR:
+      return 'Purchases are disabled on this device (check Screen Time restrictions).';
+    default:
+      // The code lets a support email (or a screenshot) pin down the cause.
+      return `Purchases are unavailable right now. Please try again later. (code ${e?.code ?? 'unknown'})`;
+  }
+}
+
+/**
+ * Friendly message first; the raw RevenueCat text (which names the exact
+ * misconfiguration) sits behind "Details" for debugging and support.
+ */
+async function showError(title: string, err: unknown) {
+  const e = err as { message?: string; underlyingErrorMessage?: string } | null;
+  // The app user ID lets support look up exactly what this device was served.
+  const appUserId = await Purchases.getAppUserID().catch(() => null);
+  const details = [
+    e?.message,
+    e?.underlyingErrorMessage,
+    appUserId && `App User ID: ${appUserId}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  Alert.alert(
+    title,
+    errorMessage(err),
+    details && !__DEV__
+      ? [
+          { text: 'Details', onPress: () => Alert.alert('Details', details) },
+          { text: 'OK', style: 'cancel' },
+        ]
+      : undefined,
+  );
+}
+
 export function PaywallModal({ visible, onClose }: PaywallModalProps) {
-  const { purchase, restore } = usePurchases();
+  const {
+    purchase,
+    restore,
+    lifetimePrice,
+    lifetimePriceUnavailable,
+    reloadLifetimePrice,
+  } = usePurchases();
   const [loading, setLoading] = useState(false);
   const product = PRODUCT_CATALOG[0];
+
+  // The launch-time fetch may have failed (offline, store not ready) — retry.
+  useEffect(() => {
+    if (visible && !lifetimePrice) reloadLifetimePrice();
+  }, [visible, lifetimePrice, reloadLifetimePrice]);
 
   const handlePurchase = async () => {
     setLoading(true);
     try {
       const result = await purchase(product.id);
       if (result.success) onClose();
+    } catch (err) {
+      if (!isUserCancelled(err)) showError('Purchase failed', err);
     } finally {
       setLoading(false);
     }
@@ -38,7 +109,15 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
   const handleRestore = async () => {
     setLoading(true);
     try {
-      await restore();
+      const restored = await restore();
+      if (restored) {
+        Alert.alert('Pro restored', 'Welcome back — everything is unlocked.');
+        onClose();
+      } else {
+        Alert.alert('Nothing to restore', 'No previous Pro purchase was found for this account.');
+      }
+    } catch (err) {
+      showError('Restore failed', err);
     } finally {
       setLoading(false);
     }
@@ -62,7 +141,7 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
               Unlock Full Recovery
             </Text>
             <Text className="text-muted text-base leading-6">
-              Unlock your full system recovery for the price of one massage.
+              Every exercise, every zone — one payment, no subscription.
             </Text>
           </View>
 
@@ -95,15 +174,22 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
                 {product.description}
               </Text>
             </View>
-            <Text className="font-mono text-base text-neon-green">
-              {product.price}
-            </Text>
+            {lifetimePrice ? (
+              <Text className="font-mono text-base text-neon-green">
+                {lifetimePrice}
+              </Text>
+            ) : lifetimePriceUnavailable ? (
+              <Text className="font-mono text-base text-muted">—</Text>
+            ) : (
+              <ActivityIndicator color="#00FF88" />
+            )}
           </View>
 
           {/* CTA */}
           <Pressable
             onPress={handlePurchase}
             disabled={loading}
+            accessibilityRole="button"
             className="bg-neon-green rounded-xl py-4 items-center mb-3 active:opacity-80"
           >
             {loading ? (
@@ -117,12 +203,12 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
 
           {/* Secondary actions */}
           <View className="flex-row justify-center gap-6">
-            <Pressable onPress={handleRestore} disabled={loading}>
+            <Pressable onPress={handleRestore} disabled={loading} accessibilityRole="button">
               <Text className="text-muted text-xs underline">
                 Restore Purchases
               </Text>
             </Pressable>
-            <Pressable onPress={onClose}>
+            <Pressable onPress={onClose} accessibilityRole="button">
               <Text className="text-muted text-xs underline">Not now</Text>
             </Pressable>
           </View>

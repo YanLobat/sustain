@@ -7,10 +7,14 @@ export interface WorkMode {
   id: string;
   label: string;
   workMinutes: number;
-  breakMinutes: number;
 }
 
 export type TimerPhase = 'idle' | 'work' | 'break';
 
-/** How a break-video session was entered. */
-export type BreakSource = 'auto' | 'zone';
+/**
+ * How a break-video session was entered.
+ *  - `auto`  — the work timer finished (offers "back to work" afterwards)
+ *  - `zone`  — Quick Targeted Relief, Pro-only
+ *  - `quick` — the free first-run "try it now" reset, no timer attached
+ */
+export type BreakSource = 'auto' | 'zone' | 'quick';

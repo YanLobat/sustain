@@ -19,7 +19,8 @@ module.exports = {
           amber: '#FFB800',
           cyan: '#00D4FF',
         },
-        muted: '#6B7280',
+        // ≥4.5:1 on surface — the small mono labels need it.
+        muted: '#8B93A7',
       },
       fontFamily: {
         mono: ['SpaceMono'],

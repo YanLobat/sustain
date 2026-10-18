@@ -1,39 +1,39 @@
 import React, { useEffect, useCallback, useState } from 'react';
-import { View, Text, Pressable, StatusBar } from 'react-native';
+import { View, Text, Pressable, StatusBar, Linking } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import * as Haptics from 'expo-haptics';
 import * as Notifications from 'expo-notifications';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { clsx } from 'clsx';
-import { useBackgroundTimer } from '@/hooks/useBackgroundTimer';
+import { getPersistedTimer, useBackgroundTimer } from '@/hooks/useBackgroundTimer';
 import { saveLastWorkMode } from '@/hooks/useLastWorkMode';
-
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+import { BREAK_MINUTES } from '@/constants/exercises';
 
 export default function FocusScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{
     workMinutes: string;
-    breakMinutes: string;
     modeLabel: string;
+    /** "1" when _layout re-opens a session that outlived the last app process. */
+    resume?: string;
   }>();
 
   const workSeconds = Number(params.workMinutes) * 60;
+
+  // Decided once, before the timer hook's mount effects run: either pick up
+  // the orphaned session, or start a fresh one — never both.
+  const [resuming] = useState(
+    () => params.resume === '1' && getPersistedTimer() !== null,
+  );
 
   useKeepAwake();
 
   // Work timer has hit zero — waiting for the user to tap through to the
   // recovery videos (rather than auto-navigating away from them).
   const [breakReady, setBreakReady] = useState(false);
+  // Without notifications the only alert is this screen — say so.
+  const [notificationsOff, setNotificationsOff] = useState(false);
 
   const handleWorkComplete = useCallback(async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
@@ -41,6 +41,7 @@ export default function FocusScreen() {
   }, []);
 
   const timer = useBackgroundTimer({
+    restorePersisted: resuming,
     onComplete: handleWorkComplete,
     notification: {
       title: 'System Overheat 🔴',
@@ -51,18 +52,25 @@ export default function FocusScreen() {
   });
 
   const handleStartBreak = () => {
-    router.replace('/break-video');
+    router.replace({ pathname: '/break-video', params: { source: 'auto' } });
   };
 
   useEffect(() => {
-    if (params.workMinutes && params.breakMinutes) {
-      saveLastWorkMode({
-        workMinutes: params.workMinutes,
-        breakMinutes: params.breakMinutes,
-        modeLabel: params.modeLabel ?? 'Focus Mode',
-      });
-    }
-    timer.start(workSeconds, 'work');
+    const begin = async () => {
+      if (!resuming) {
+        if (params.workMinutes) {
+          saveLastWorkMode({
+            workMinutes: params.workMinutes,
+            modeLabel: params.modeLabel ?? 'Focus Mode',
+          });
+        }
+        // Asks for notification permission on the first session.
+        await timer.start(workSeconds, 'work');
+      }
+      const { status } = await Notifications.getPermissionsAsync();
+      setNotificationsOff(status !== 'granted');
+    };
+    begin();
     return () => {
       timer.reset();
     };
@@ -96,12 +104,13 @@ export default function FocusScreen() {
           Deep work complete
         </Text>
         <Text className="text-muted text-sm text-center mb-12">
-          Step away from the keyboard. Three quick recovery moves, then
-          back at it.
+          Step away from the keyboard and grab your mat. Three moves,
+          about {BREAK_MINUTES} minutes, then back at it.
         </Text>
 
         <Pressable
           onPress={handleStartBreak}
+          accessibilityRole="button"
           className="bg-neon-green rounded-2xl py-5 px-10 items-center active:opacity-80"
         >
           <View className="flex-row items-center gap-3">
@@ -132,7 +141,10 @@ export default function FocusScreen() {
         {timer.phase === 'work' ? '// DEEP WORK' : '// BREAK'}
       </Text>
 
-      <Text className="font-mono text-white text-8xl tracking-tighter mb-4">
+      <Text
+        className="font-mono text-white text-8xl tracking-tighter mb-4"
+        accessibilityLabel={`${Math.ceil(timer.remaining / 60)} minutes remaining`}
+      >
         {timer.display}
       </Text>
 
@@ -149,13 +161,17 @@ export default function FocusScreen() {
       <View className="flex-row items-center gap-8">
         <Pressable
           onPress={handleAbort}
+          accessibilityRole="button"
+          accessibilityLabel="End session"
           className="w-14 h-14 rounded-full border-2 border-surface-overlay items-center justify-center active:opacity-70"
         >
-          <FontAwesome name="times" size={18} color="#6B7280" />
+          <FontAwesome name="times" size={18} color="#8B93A7" />
         </Pressable>
 
         <Pressable
           onPress={handlePause}
+          accessibilityRole="button"
+          accessibilityLabel={timer.isRunning ? 'Pause' : 'Resume'}
           className={clsx(
             'w-20 h-20 rounded-full items-center justify-center active:opacity-80',
             timer.isRunning ? 'bg-surface-overlay' : 'bg-neon-green',
@@ -170,6 +186,20 @@ export default function FocusScreen() {
 
         <View className="w-14 h-14" />
       </View>
+
+      {notificationsOff && (
+        <Pressable
+          onPress={() => Linking.openSettings()}
+          accessibilityRole="button"
+          className="absolute bottom-16 left-8 right-8 flex-row items-center gap-3 bg-neon-amber/10 rounded-2xl px-4 py-3"
+        >
+          <FontAwesome name="bell-slash" size={14} color="#FFB800" />
+          <Text className="flex-1 text-neon-amber text-xs">
+            Notifications are off — keep this screen open, or tap to turn
+            them on so the break can find you.
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }

@@ -1,19 +1,21 @@
 import React, { useMemo } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { getStreakDates, getTodayKey } from '@/hooks/useStreak';
+import { getTodayKey } from '@/hooks/useStreak';
 
 const WEEKS = 10;
 const DAYS = 7;
 
 interface ActivityGridProps {
+  /** "YYYY-MM-DD" days with at least one completed break. */
+  activeDays: string[];
   locked: boolean;
   onLockedPress: () => void;
 }
 
 /** GitHub-style weekly activity grid, backed by the local completed-session log. */
-export function ActivityGrid({ locked, onLockedPress }: ActivityGridProps) {
-  const dates = useMemo(() => new Set(getStreakDates()), []);
+export function ActivityGrid({ activeDays, locked, onLockedPress }: ActivityGridProps) {
+  const dates = useMemo(() => new Set(activeDays), [activeDays]);
 
   const columns = useMemo(() => {
     const today = new Date();
@@ -35,7 +37,7 @@ export function ActivityGrid({ locked, onLockedPress }: ActivityGridProps) {
     return cells;
   }, [dates]);
 
-  const totalSessions = dates.size;
+  const totalDays = dates.size;
 
   return (
     <View className="mb-8">
@@ -59,7 +61,7 @@ export function ActivityGrid({ locked, onLockedPress }: ActivityGridProps) {
         <View style={{ opacity: locked ? 0.35 : 1 }}>
           <View className="flex-row justify-between mb-3">
             <Text className="text-white text-sm font-bold">
-              {totalSessions} session{totalSessions === 1 ? '' : 's'} logged
+              {totalDays} active day{totalDays === 1 ? '' : 's'}
             </Text>
             <Text className="text-muted text-xs font-mono">last {WEEKS} weeks</Text>
           </View>

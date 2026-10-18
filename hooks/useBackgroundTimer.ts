@@ -26,7 +26,16 @@ export interface UseBackgroundTimerOptions {
   onComplete?: () => void;
   /** If provided, a local push notification is scheduled at timer completion. */
   notification?: TimerNotificationContent;
+  /**
+   * Pick up the session persisted by a previous app process on mount.
+   * Leave off when the caller is about to `start()` a fresh one — otherwise
+   * an old, already-expired session would fire `onComplete` first.
+   */
+  restorePersisted?: boolean;
 }
+
+/** Android channel the session-end alert is posted to (created in _layout). */
+export const TIMER_NOTIFICATION_CHANNEL = 'session-alerts';
 
 export interface UseBackgroundTimerReturn {
   remaining: number;
@@ -69,7 +78,12 @@ async function scheduleEndNotif(
       sound: content.sound ?? true,
       data: content.data,
     },
-    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds, repeats: false },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds,
+      repeats: false,
+      channelId: TIMER_NOTIFICATION_CHANNEL,
+    },
   });
 }
 
@@ -92,7 +106,7 @@ function persistTimer(
   else mmkv.remove(K.NOTIF);
 }
 
-function clearPersistedTimer() {
+export function clearPersistedTimer() {
   mmkv.remove(K.TARGET);
   mmkv.remove(K.PHASE);
   mmkv.remove(K.TOTAL);
@@ -116,11 +130,28 @@ function loadPersistedTimer(): {
   return null;
 }
 
+/**
+ * A session left behind by a previous app process (killed or evicted while
+ * the countdown ran). `endedSecondsAgo` is 0 while it is still running.
+ */
+export function getPersistedTimer(): {
+  phase: TimerPhase;
+  endedSecondsAgo: number;
+} | null {
+  const saved = loadPersistedTimer();
+  if (!saved) return null;
+  return {
+    phase: saved.phase,
+    endedSecondsAgo: Math.max(0, Math.floor((Date.now() - saved.target) / 1000)),
+  };
+}
+
 /* ── Hook ──────────────────────────────────────────────────────────── */
 
 export function useBackgroundTimer({
   onComplete,
   notification,
+  restorePersisted = false,
 }: UseBackgroundTimerOptions = {}): UseBackgroundTimerReturn {
   const [remaining, setRemaining] = useState(0);
   const [phase, setPhase] = useState<TimerPhase>('idle');
@@ -185,6 +216,7 @@ export function useBackgroundTimer({
 
   /* ── Cold-start: restore timer state persisted in MMKV ─────────── */
   useEffect(() => {
+    if (!restorePersisted) return;
     const saved = loadPersistedTimer();
     if (!saved) return;
 
@@ -219,7 +251,9 @@ export function useBackgroundTimer({
   const start = useCallback(
     async (seconds: number, newPhase: TimerPhase) => {
       clearTick();
-      await cancelNotif(notifIdRef.current);
+      // A session orphaned by a killed app still has its alert scheduled —
+      // cancel it too, or it fires in the middle of this new session.
+      await cancelNotif(notifIdRef.current ?? mmkv.getString(K.NOTIF) ?? null);
 
       const target = Date.now() + seconds * 1000;
       totalRef.current = seconds;
