@@ -14,6 +14,9 @@ interface OnboardingProps {
 }
 
 const PREVIEW = EXERCISES.find((e) => e.id === 'IMG_5662') ?? EXERCISES[0];
+/** Clips are portrait 720×1280 with the person around 2/3 of the way down. */
+const CLIP_ASPECT = 1280 / 720;
+const CLIP_FOCUS_Y = 0.66;
 const MOVES = breakPlan(FREE_BREAK_MINUTES).moves;
 
 const STEPS = [
@@ -63,9 +66,30 @@ function PreviewVideo() {
     p.muted = true;
     p.play();
   });
+  // A plain "cover" crop would frame the wall and ceiling. Fill the width and
+  // slide the clip so the person sits in the middle of whatever height is left.
+  const [card, setCard] = useState({ width: 0, height: 0 });
+  const clipHeight = Math.max(card.width * CLIP_ASPECT, card.height);
+  const top = Math.min(
+    0,
+    Math.max(card.height - clipHeight, card.height / 2 - clipHeight * CLIP_FOCUS_Y),
+  );
   return (
-    <View className="flex-1 w-full rounded-3xl overflow-hidden bg-surface-raised">
-      <VideoView style={{ flex: 1 }} player={player} contentFit="cover" nativeControls={false} />
+    <View
+      className="flex-1 w-full rounded-3xl overflow-hidden bg-surface-raised"
+      onLayout={(e) => {
+        const { width, height } = e.nativeEvent.layout;
+        setCard({ width, height });
+      }}
+    >
+      {card.width > 0 && (
+        <VideoView
+          style={{ position: 'absolute', left: 0, top, width: card.width, height: clipHeight }}
+          player={player}
+          contentFit="cover"
+          nativeControls={false}
+        />
+      )}
     </View>
   );
 }
@@ -106,60 +130,65 @@ export function Onboarding({ onDone }: OnboardingProps) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-surface px-6">
+    <SafeAreaView className="flex-1 bg-surface">
       <StatusBar barStyle="light-content" />
+      <View className="flex-1 px-6">
 
-      <View className="h-12 flex-row items-center justify-between">
-        <View className="flex-row gap-2">
-          {STEPS.map((s, i) => (
-            <View
-              key={s.title}
-              className={clsx(
-                'h-1.5 w-8 rounded-full',
-                i <= step ? 'bg-neon-green' : 'bg-surface-overlay',
-              )}
-            />
-          ))}
+        <View className="h-12 flex-row items-center justify-between">
+          <View className="flex-row gap-2">
+            {STEPS.map((s, i) => (
+              <View
+                key={s.title}
+                className={clsx(
+                  'h-1.5 w-8 rounded-full',
+                  i <= step ? 'bg-neon-green' : 'bg-surface-overlay',
+                )}
+              />
+            ))}
+          </View>
+          {/* App Review: once we've explained a permission, the only way
+              forward is the system prompt itself — so no Skip on that step. */}
+          {!isLast && !isNotifications && (
+            <Pressable onPress={() => onDone(false)} hitSlop={12} accessibilityRole="button">
+              <Text className="text-muted text-sm">Skip</Text>
+            </Pressable>
+          )}
         </View>
-        {/* App Review: once we've explained a permission, the only way
-            forward is the system prompt itself — so no Skip on that step. */}
-        {!isLast && !isNotifications && (
-          <Pressable onPress={() => onDone(false)} hitSlop={12} accessibilityRole="button">
-            <Text className="text-muted text-sm">Skip</Text>
-          </Pressable>
-        )}
-      </View>
 
-      <View className="flex-1 items-center justify-center py-6">
-        {step === 0 && <CycleVisual />}
-        {step === 1 && <PreviewVideo />}
-        {step === 2 && <IconVisual name="bell" />}
-        {step === 3 && <IconVisual name="child" />}
-      </View>
+        <View className="flex-1 items-center justify-center py-6">
+          {step === 0 && <CycleVisual />}
+          {step === 1 && <PreviewVideo />}
+          {step === 2 && <IconVisual name="bell" />}
+          {step === 3 && <IconVisual name="child" />}
+        </View>
 
-      <Text className="text-white text-3xl font-bold mb-3">{title}</Text>
-      <Text className="text-muted text-base leading-6">{body}</Text>
-      {step === 1 && (
-        <Text className="text-muted text-xs leading-4 mt-3">
-          Sustain is not medical advice. If a movement causes pain, stop and
-          check with a physiotherapist or doctor.
-        </Text>
-      )}
+        {/* Fixed height so the title doesn't jump between steps. */}
+        <View style={{ minHeight: 160 }}>
+          <Text className="text-white text-2xl font-bold mb-3">{title}</Text>
+          <Text className="text-muted text-base leading-6">{body}</Text>
+          {step === 1 && (
+            <Text className="text-muted text-xs leading-4 mt-3">
+              Sustain is not medical advice. If a movement causes pain, stop and
+              check with a physiotherapist or doctor.
+            </Text>
+          )}
+        </View>
 
-      <Pressable
-        onPress={handleContinue}
-        disabled={busy}
-        accessibilityRole="button"
-        className="bg-neon-green rounded-2xl py-5 items-center mt-8 mb-3 active:opacity-80"
-      >
-        <Text className="text-surface font-bold text-lg">{cta}</Text>
-      </Pressable>
-      <View className="h-10 items-center justify-center">
-        {isLast && (
-          <Pressable onPress={() => onDone(false)} hitSlop={12} accessibilityRole="button">
-            <Text className="text-muted text-sm underline">Go to the dashboard</Text>
-          </Pressable>
-        )}
+        <Pressable
+          onPress={handleContinue}
+          disabled={busy}
+          accessibilityRole="button"
+          className="bg-neon-green rounded-2xl py-5 items-center mt-4 mb-3 active:opacity-80"
+        >
+          <Text className="text-surface font-bold text-lg">{cta}</Text>
+        </Pressable>
+        <View className="h-10 items-center justify-center">
+          {isLast && (
+            <Pressable onPress={() => onDone(false)} hitSlop={12} accessibilityRole="button">
+              <Text className="text-muted text-sm underline">Go to the dashboard</Text>
+            </Pressable>
+          )}
+        </View>
       </View>
     </SafeAreaView>
   );

@@ -192,50 +192,45 @@ export default function BreakVideoScreen() {
         </Pressable>
       </View>
 
-      {zoneLabel && (
-        <View className="absolute left-5" style={{ top: insets.top + 8 }}>
-          <Text className="text-white text-[11px] font-mono uppercase tracking-widest bg-black/80 rounded-full px-3 py-1.5 overflow-hidden">
-            {zoneLabel}
-          </Text>
-        </View>
-      )}
-
-      {/* Progress: filled for finished exercises, draining for the current one */}
+      {/* Exercise info — one compact card level with the close button, so it
+          stays clear of the head in standing exercises. Progress: filled for
+          finished exercises, draining for the current one. */}
       <View
-        className="absolute self-center flex-row items-center gap-2 bg-black/80 rounded-full px-3 py-2"
-        style={{ top: insets.top + 44 }}
-      >
-        {videos.map((_, i) => (
-          <View key={i} className="h-1.5 w-8 rounded-full bg-white/25 overflow-hidden">
-            <View
-              className="h-full bg-neon-green"
-              style={{
-                width:
-                  i < index
-                    ? '100%'
-                    : i === index
-                      ? `${(1 - secondsLeft / exerciseSeconds) * 100}%`
-                      : '0%',
-              }}
-            />
-          </View>
-        ))}
-      </View>
-
-      {/* Exercise info — up top, so the bottom stays free for the Next button */}
-      <View
-        className="absolute left-5 right-5 bg-surface/95 border border-white/10 rounded-2xl px-4 py-3"
-        style={{ top: insets.top + 92 }}
+        className="absolute bg-surface/95 border border-white/10 rounded-2xl px-3.5 py-2.5"
+        style={{ top: insets.top + 8, left: 16, right: 68 }}
         pointerEvents="none"
       >
-        <View className="flex-row items-baseline justify-between">
-          <Text className="text-neon-green text-[11px] font-mono uppercase tracking-widest pr-1">
-            {index + 1} / {videos.length}
+        {zoneLabel && (
+          <Text className="text-muted text-[10px] font-mono uppercase tracking-wider pr-1">
+            {zoneLabel}
           </Text>
-          <Text className="text-white text-3xl font-mono">{countdown}</Text>
+        )}
+        <View
+          className="flex-row items-center gap-3"
+          accessible
+          accessibilityLabel={`Exercise ${index + 1} of ${videos.length}, ${secondsLeft} seconds left`}
+        >
+          <View className="flex-1 flex-row items-center gap-1.5">
+            {videos.map((_, i) => (
+              <View key={i} className="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden">
+                <View
+                  className="h-full bg-neon-green"
+                  style={{
+                    width:
+                      i < index
+                        ? '100%'
+                        : i === index
+                          ? `${(1 - secondsLeft / exerciseSeconds) * 100}%`
+                          : '0%',
+                  }}
+                />
+              </View>
+            ))}
+          </View>
+          <Text className="text-white text-2xl font-mono">{countdown}</Text>
         </View>
-        <Text className="text-white text-xl font-bold mt-1">{exercise.name}</Text>
-        <Text className="text-white/90 text-sm leading-5 mt-1">{exercise.cue}</Text>
+        <Text className="text-white text-lg font-bold">{exercise.name}</Text>
+        <Text className="text-white/90 text-[13px] leading-[18px]">{exercise.cue}</Text>
       </View>
 
       {/* Close button */}
