@@ -5,8 +5,10 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useKeepAwake } from 'expo-keep-awake';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { EXERCISE_SECONDS, pickBreakVideos, ZONE_LABELS } from '@/constants/exercises';
+import { pickBreakVideos, ZONE_LABELS } from '@/constants/exercises';
+import { breakPlan, FREE_BREAK_MINUTES, getTimerSettings } from '@/constants/timer';
 import { useProStore } from '@/stores/useProStore';
+import { useBreakCues } from '@/hooks/useBreakCues';
 import type { BreakSource, ExerciseZone } from '@/types';
 
 const SEEK_SECONDS = 10;
@@ -25,28 +27,44 @@ export default function BreakVideoScreen() {
   const source = parseSource(params.source);
   const zone = params.zone as ExerciseZone | undefined;
 
-  // Deal the 3 exercises for this break once, on mount.
-  const [exercises] = useState(() =>
-    pickBreakVideos(source, zone, useProStore.getState().isPro),
-  );
+  // Plan and deal this break's exercises once, on mount. The first-run
+  // "try it now" break always shows the standard free reset.
+  const [{ plan, exercises }] = useState(() => {
+    const isPro = useProStore.getState().isPro;
+    const minutes =
+      source === 'quick' ? FREE_BREAK_MINUTES : getTimerSettings(isPro).breakMinutes;
+    const p = breakPlan(minutes);
+    return { plan: p, exercises: pickBreakVideos(source, zone, isPro, p.moves) };
+  });
+  const exerciseSeconds = plan.secondsPerMove;
   const zoneLabel = source === 'zone' && zone ? ZONE_LABELS[zone] : null;
   const videos = exercises;
   const [index, setIndex] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(EXERCISE_SECONDS);
+  const [secondsLeft, setSecondsLeft] = useState(exerciseSeconds);
   const isLast = index === videos.length - 1;
+
+  const { tick, chime } = useBreakCues();
+  const [startedAt] = useState(() => Date.now());
 
   const finishedRef = useRef(false);
   const advance = useCallback(() => {
     if (index + 1 < videos.length) {
+      chime();
       setIndex(index + 1);
-      setSecondsLeft(EXERCISE_SECONDS);
+      setSecondsLeft(exerciseSeconds);
       return;
     }
     // The countdown and a "Finish" tap can land together — leave only once.
     if (finishedRef.current) return;
     finishedRef.current = true;
-    router.replace({ pathname: '/break-complete', params: { source } });
-  }, [index, videos.length, router, source]);
+    chime();
+    // Tapping Next straight through isn't a workout — don't ask for a review.
+    const followed = Date.now() - startedAt >= plan.minutes * 60_000 * 0.5;
+    router.replace({
+      pathname: '/break-complete',
+      params: { source, followed: followed ? '1' : '0' },
+    });
+  }, [index, videos.length, router, source, exerciseSeconds, chime, plan, startedAt]);
 
   // The clip is a demo to follow along with, so it loops until the
   // exercise's countdown runs out instead of advancing when it ends.
@@ -80,6 +98,12 @@ export default function BreakVideoScreen() {
     if (secondsLeft === 0) advance();
   }, [secondsLeft, advance]);
 
+  // Heads-up on the last 3 seconds, so nobody has to look up from the mat.
+  useEffect(() => {
+    if (isPlaying && secondsLeft > 0 && secondsLeft <= 3) tick();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secondsLeft]);
+
   useEffect(() => {
     return () => {
       if (seekFlashTimeout.current) clearTimeout(seekFlashTimeout.current);
@@ -111,7 +135,7 @@ export default function BreakVideoScreen() {
     router.dismissTo('/');
   };
 
-  const countdown = `0:${String(secondsLeft).padStart(2, '0')}`;
+  const countdown = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`;
 
   return (
     <View className="flex-1 bg-surface">
@@ -133,7 +157,7 @@ export default function BreakVideoScreen() {
           accessibilityLabel={`Rewind ${SEEK_SECONDS} seconds`}
         >
           {seekFlash === 'back' && (
-            <View className="ml-6 items-center bg-black/50 rounded-full w-16 h-16 justify-center">
+            <View className="ml-6 items-center bg-black/80 rounded-full w-16 h-16 justify-center">
               <FontAwesome name="backward" size={18} color="#FFFFFF" />
               <Text className="text-white text-[10px] font-mono mt-1">-{SEEK_SECONDS}s</Text>
             </View>
@@ -147,7 +171,7 @@ export default function BreakVideoScreen() {
           accessibilityLabel={isPlaying ? 'Pause exercise' : 'Resume exercise'}
         >
           {!isPlaying && (
-            <View className="w-16 h-16 rounded-full bg-black/50 items-center justify-center">
+            <View className="w-16 h-16 rounded-full bg-black/80 items-center justify-center">
               <FontAwesome name="play" size={22} color="#FFFFFF" style={{ marginLeft: 3 }} />
             </View>
           )}
@@ -160,7 +184,7 @@ export default function BreakVideoScreen() {
           accessibilityLabel={`Skip ahead ${SEEK_SECONDS} seconds`}
         >
           {seekFlash === 'forward' && (
-            <View className="mr-6 items-center bg-black/50 rounded-full w-16 h-16 justify-center">
+            <View className="mr-6 items-center bg-black/80 rounded-full w-16 h-16 justify-center">
               <FontAwesome name="forward" size={18} color="#FFFFFF" />
               <Text className="text-white text-[10px] font-mono mt-1">+{SEEK_SECONDS}s</Text>
             </View>
@@ -170,7 +194,7 @@ export default function BreakVideoScreen() {
 
       {zoneLabel && (
         <View className="absolute left-5" style={{ top: insets.top + 8 }}>
-          <Text className="text-white/80 text-[11px] font-mono uppercase tracking-widest bg-black/40 rounded-full px-3 py-1.5">
+          <Text className="text-white text-[11px] font-mono uppercase tracking-widest bg-black/80 rounded-full px-3 py-1.5 overflow-hidden">
             {zoneLabel}
           </Text>
         </View>
@@ -178,11 +202,11 @@ export default function BreakVideoScreen() {
 
       {/* Progress: filled for finished exercises, draining for the current one */}
       <View
-        className="absolute left-0 right-0 flex-row items-center justify-center gap-2"
-        style={{ top: insets.top + 42 }}
+        className="absolute self-center flex-row items-center gap-2 bg-black/80 rounded-full px-3 py-2"
+        style={{ top: insets.top + 44 }}
       >
         {videos.map((_, i) => (
-          <View key={i} className="h-1 w-10 rounded-full bg-white/20 overflow-hidden">
+          <View key={i} className="h-1.5 w-8 rounded-full bg-white/25 overflow-hidden">
             <View
               className="h-full bg-neon-green"
               style={{
@@ -190,7 +214,7 @@ export default function BreakVideoScreen() {
                   i < index
                     ? '100%'
                     : i === index
-                      ? `${(1 - secondsLeft / EXERCISE_SECONDS) * 100}%`
+                      ? `${(1 - secondsLeft / exerciseSeconds) * 100}%`
                       : '0%',
               }}
             />
@@ -198,32 +222,38 @@ export default function BreakVideoScreen() {
         ))}
       </View>
 
+      {/* Exercise info — up top, so the bottom stays free for the Next button */}
+      <View
+        className="absolute left-5 right-5 bg-surface/95 border border-white/10 rounded-2xl px-4 py-3"
+        style={{ top: insets.top + 92 }}
+        pointerEvents="none"
+      >
+        <View className="flex-row items-baseline justify-between">
+          <Text className="text-neon-green text-[11px] font-mono uppercase tracking-widest pr-1">
+            {index + 1} / {videos.length}
+          </Text>
+          <Text className="text-white text-3xl font-mono">{countdown}</Text>
+        </View>
+        <Text className="text-white text-xl font-bold mt-1">{exercise.name}</Text>
+        <Text className="text-white/90 text-sm leading-5 mt-1">{exercise.cue}</Text>
+      </View>
+
       {/* Close button */}
       <Pressable
         onPress={handleExit}
         accessibilityRole="button"
         accessibilityLabel="End break"
-        className="absolute right-5 w-10 h-10 rounded-full bg-black/40 items-center justify-center"
+        className="absolute right-5 w-10 h-10 rounded-full bg-black/80 items-center justify-center"
         style={{ top: insets.top + 8 }}
       >
         <FontAwesome name="times" size={16} color="#FFFFFF" />
       </Pressable>
 
-      {/* Bottom controls */}
+      {/* Bottom: Next / Finish */}
       <View
         className="absolute left-5 right-5"
         style={{ bottom: insets.bottom + 24 }}
       >
-        <View className="bg-black/55 rounded-2xl px-4 py-3 mb-3">
-          <View className="flex-row items-baseline justify-between">
-            <Text className="text-white/70 text-[11px] font-mono uppercase tracking-widest">
-              {index + 1} / {videos.length}
-            </Text>
-            <Text className="text-white text-3xl font-mono">{countdown}</Text>
-          </View>
-          <Text className="text-white text-xl font-bold mt-1">{exercise.name}</Text>
-          <Text className="text-white/80 text-sm leading-5 mt-1">{exercise.cue}</Text>
-        </View>
         <Pressable
           onPress={advance}
           accessibilityRole="button"

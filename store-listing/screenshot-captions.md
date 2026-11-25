@@ -12,9 +12,9 @@ Every caption must be true of the current build. If a screen changes, re-shoot i
 **Overlay sub-text:** "3 follow-along floor exercises · 2 minutes"
 
 ## Screenshot 2 — Dashboard
-**Screen:** `app/index.tsx` (work mode selector + Start Focus)
-**Caption:** "Pick your mode. Code. Review. Debug."
-**Overlay sub-text:** "50 · 25 · 90 minute deep-work sessions"
+**Screen:** `app/index.tsx` (Pro state: Focus / Break steppers + Start Focus)
+**Caption:** "Your focus. Your breaks."
+**Overlay sub-text:** "45 / 2 out of the box — or set your own in Pro"
 
 ## Screenshot 3 — Focus Timer
 **Screen:** `app/focus.tsx` (large countdown, running)

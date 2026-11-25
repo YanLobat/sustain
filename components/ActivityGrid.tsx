@@ -42,11 +42,11 @@ export function ActivityGrid({ activeDays, locked, onLockedPress }: ActivityGrid
   return (
     <View className="mb-8">
       <View className="flex-row items-center justify-between mb-3">
-        <Text className="text-muted text-xs uppercase tracking-wider font-mono">
+        <Text className="text-muted text-xs uppercase tracking-wider pr-1 font-mono">
           Recovery Streak
         </Text>
         {locked && (
-          <View className="bg-neon-amber/15 rounded-full px-2 py-0.5">
+          <View className="bg-neon-amber/20 rounded-full px-2 py-0.5">
             <Text className="text-neon-amber text-[10px] font-bold uppercase tracking-wider">
               Pro
             </Text>

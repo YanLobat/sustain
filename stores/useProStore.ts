@@ -52,6 +52,8 @@ interface ProState {
   initRevenueCat: () => Promise<void>;
   /** (Re)fetch the Lifetime price — the paywall retries it on open. */
   loadLifetimePrice: () => Promise<void>;
+  /** Re-read the entitlement from RevenueCat, bypassing its cache. */
+  refreshEntitlement: () => Promise<boolean>;
   /** Escape hatch for dev/testing — toggle entitlement without purchase flow. */
   _devSetPro: (value: boolean) => void;
 }
@@ -68,6 +70,25 @@ function applyCustomerInfo(
       ? (RC_PRODUCTS.LIFETIME as RCProductId)
       : null,
   });
+}
+
+/**
+ * Right after a purchase or restore, RevenueCat can answer before it has
+ * processed Apple's receipt (common in sandbox), so the first CustomerInfo
+ * lacks the entitlement and Pro only showed up after a relaunch. Re-fetch a
+ * few times, bypassing the cache, before giving up.
+ */
+async function fetchEntitlementWithRetry(
+  set: (partial: Partial<ProState>) => void,
+  get: () => ProState,
+  attempts = 3,
+): Promise<boolean> {
+  for (let i = 0; i < attempts && !get().isPro; i++) {
+    await new Promise((r) => setTimeout(r, 1500));
+    await Purchases.invalidateCustomerInfoCache();
+    applyCustomerInfo(await Purchases.getCustomerInfo(), set);
+  }
+  return get().isPro;
 }
 
 /**
@@ -124,6 +145,17 @@ export const useProStore = create<ProState>()(
         }
       },
 
+      refreshEntitlement: async () => {
+        if (!isRevenueCatConfigured || !get().rcInitialized) return get().isPro;
+        try {
+          await Purchases.invalidateCustomerInfoCache();
+          applyCustomerInfo(await Purchases.getCustomerInfo(), set);
+        } catch (err) {
+          console.warn('[RevenueCat] refresh failed', err);
+        }
+        return get().isPro;
+      },
+
       purchasePro: async (productId) => {
         if (isRevenueCatConfigured) {
           const offerings = await Purchases.getOfferings();
@@ -136,9 +168,10 @@ export const useProStore = create<ProState>()(
           }
           const { customerInfo } = await Purchases.purchasePackage(lifetimePackage);
           applyCustomerInfo(customerInfo, set);
+          const success = await fetchEntitlementWithRetry(set, get);
 
           const now = new Date().toISOString();
-          return { success: get().isPro, productId, transactionDate: now };
+          return { success, productId, transactionDate: now };
         }
 
         // -------------------------------------------------------------
@@ -158,7 +191,7 @@ export const useProStore = create<ProState>()(
         if (isRevenueCatConfigured) {
           const info = await Purchases.restorePurchases();
           applyCustomerInfo(info, set);
-          return get().isPro;
+          return fetchEntitlementWithRetry(set, get);
         }
 
         // Mock restore — no server to check, so there's nothing to restore.

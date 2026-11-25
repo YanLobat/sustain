@@ -3,12 +3,6 @@ export type Tier = 'free' | 'pro';
 /** The three real anatomical zones the 18 filmed exercises cover. */
 export type ExerciseZone = 'neck' | 'hips' | 'core';
 
-export interface WorkMode {
-  id: string;
-  label: string;
-  workMinutes: number;
-}
-
 export type TimerPhase = 'idle' | 'work' | 'break';
 
 /**

@@ -8,7 +8,8 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { clsx } from 'clsx';
 import { getPersistedTimer, useBackgroundTimer } from '@/hooks/useBackgroundTimer';
 import { saveLastWorkMode } from '@/hooks/useLastWorkMode';
-import { BREAK_MINUTES } from '@/constants/exercises';
+import { breakPlan, getTimerSettings } from '@/constants/timer';
+import { useProStore } from '@/stores/useProStore';
 
 export default function FocusScreen() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function FocusScreen() {
   }>();
 
   const workSeconds = Number(params.workMinutes) * 60;
+  const breakMinutes = getTimerSettings(useProStore((s) => s.isPro)).breakMinutes;
 
   // Decided once, before the timer hook's mount effects run: either pick up
   // the orphaned session, or start a fresh one — never both.
@@ -44,8 +46,8 @@ export default function FocusScreen() {
     restorePersisted: resuming,
     onComplete: handleWorkComplete,
     notification: {
-      title: 'System Overheat 🔴',
-      body: `${params.modeLabel ?? 'Focus'} session complete — time for recovery.`,
+      title: 'Great job, buddy 💪',
+      body: `Now give back to your body — your ${breakMinutes}-minute reset is ready.`,
       sound: true,
       data: { type: 'work-complete' },
     },
@@ -61,7 +63,7 @@ export default function FocusScreen() {
         if (params.workMinutes) {
           saveLastWorkMode({
             workMinutes: params.workMinutes,
-            modeLabel: params.modeLabel ?? 'Focus Mode',
+            modeLabel: params.modeLabel ?? 'Focus',
           });
         }
         // Asks for notification permission on the first session.
@@ -95,17 +97,18 @@ export default function FocusScreen() {
       <View className="flex-1 bg-surface items-center justify-center px-8">
         <StatusBar barStyle="light-content" />
 
-        <FontAwesome name="battery-quarter" size={40} color="#FF3B5C" />
+        <FontAwesome name="child" size={44} color="#00FF88" />
 
-        <Text className="text-neon-red font-mono text-xs tracking-widest uppercase mt-6 mb-2">
+        <Text className="text-neon-green font-mono text-xs tracking-widest pr-1 uppercase mt-6 mb-2">
           // BREAK TIME
         </Text>
         <Text className="text-white text-2xl font-bold text-center mb-2">
           Deep work complete
         </Text>
         <Text className="text-muted text-sm text-center mb-12">
-          Step away from the keyboard and grab your mat. Three moves,
-          about {BREAK_MINUTES} minutes, then back at it.
+          Step away from the keyboard and grab your mat.{' '}
+          {breakPlan(breakMinutes).moves} moves, about {breakMinutes} minutes,
+          then back at it.
         </Text>
 
         <Pressable
@@ -128,21 +131,24 @@ export default function FocusScreen() {
     <View className="flex-1 bg-surface items-center justify-center">
       <StatusBar barStyle="light-content" />
 
-      <Text className="font-mono text-neon-green text-xs tracking-widest uppercase mb-2">
-        {params.modeLabel ?? 'Focus Mode'}
+      <Text className="font-mono text-neon-green text-xs tracking-widest pr-1 uppercase mb-2">
+        {params.modeLabel ?? 'Focus'}
       </Text>
 
       <Text
         className={clsx(
-          'text-xs uppercase tracking-wider mb-8 font-mono',
+          'text-xs uppercase tracking-wider pr-1 mb-4 font-mono',
           timer.phase === 'work' ? 'text-neon-green' : 'text-neon-red',
         )}
       >
         {timer.phase === 'work' ? '// DEEP WORK' : '// BREAK'}
       </Text>
 
+      {/* SpaceMono needs ~1.48× its size in line height; Tailwind's text-8xl
+          sets 1× and cuts the tops off the digits. */}
       <Text
-        className="font-mono text-white text-8xl tracking-tighter mb-4"
+        className="font-mono text-white tracking-tighter mb-4"
+        style={{ fontSize: 96, lineHeight: 144 }}
         accessibilityLabel={`${Math.ceil(timer.remaining / 60)} minutes remaining`}
       >
         {timer.display}

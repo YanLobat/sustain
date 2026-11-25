@@ -14,19 +14,18 @@ Generic Pomodoro timers give you a countdown but no idea what to do with the bre
 
 ## What This App Does
 
-**Sustain** pairs a work-mode timer with a library of filmed mobility exercises. When the timer ends, it walks you through three follow-along moves — about two minutes — and then sends you back to work.
+**Sustain** pairs a focus timer with a library of filmed mobility exercises. When the timer ends, it walks you through follow-along moves — two minutes by default — and then sends you back to work.
 
 This is **real mobility work on the floor, not desk wiggles.** You'll want a mat and a bit of floor space, which makes it a fit for home and hybrid setups more than open-plan offices.
 
-### Work Modes
+### Sessions
 
-| Mode | Work Session | Best For |
-|------|-------------|----------|
-| Code Mode | 50 min | General development |
-| Review Mode | 25 min | Code review, planning |
-| Debug Sprint | 90 min | Deep debugging |
+| Plan | Focus | Break |
+|------|-------|-------|
+| Free | 45 min | 2 min — 3 exercises × 40 s |
+| Pro | 10–120 min, your choice | 2–6 min, your choice — 3 to 6 exercises × 40–60 s |
 
-Every mode ends in the same 2-minute reset: 3 exercises × 40 seconds, each clip looping while you follow along.
+Each clip loops with a countdown, the exercise name and a one-line cue while you follow along.
 
 ### Exercise Library
 
@@ -52,9 +51,9 @@ Sustain is not medical advice. If a movement causes pain, stop and check with a 
 
 ## Key Features
 
-- **Work mode selector** — three session lengths matched to common developer tasks
-- **Automatic break routing** — timer completes → notification → three follow-along exercises
-- **Follow-along player** — each clip loops for 40 seconds with a countdown; pause, rewind or skip anytime
+- **One-tap start** — free users get a standard 45 / 2 session; Pro sets their own focus and break length
+- **Automatic break routing** — timer completes → notification → follow-along exercises
+- **Follow-along player** — each clip loops with a countdown, the exercise name and a form cue; pause, rewind or skip anytime
 - **No-repeat rotation** — consecutive breaks never deal the exact same set of exercises
 - **Drift-resistant timer** — uses wall-clock math, stays accurate when the phone sleeps; a session interrupted by the app being closed is picked back up on the next launch
 - **Local notifications + haptics** — the break finds you even if you're heads-down on your laptop
@@ -67,8 +66,8 @@ Sustain is not medical advice. If a movement causes pain, stop and check with a 
 
 | Plan | Price | What you get |
 |------|-------|-------|
-| Free | $0 | All work modes; breaks rotate 6 exercises (2 per zone) |
-| Pro Lifetime | $19.99 one-time | All 18 exercises in every break, on-demand zone breaks (Neck / Hips / Full Body), recovery streak tracking |
+| Free | $0 | 45-min focus + 2-min breaks; breaks rotate 6 exercises (2 per zone) |
+| Pro Lifetime | $19.99 one-time | Custom focus & break length, all 18 exercises in every break, on-demand zone breaks (Neck / Hips / Full Body), recovery streak tracking |
 
 No subscription. The price shown in the app always comes from the App Store in your local currency.
 
@@ -163,9 +162,8 @@ npx expo start --clear
 
 ## Roadmap
 
-- [ ] Exercise names and one-line cues on screen, then audio coaching
+- [ ] Audio coaching
 - [ ] Seated / standing variants for office use
-- [ ] Custom work intervals
 - [ ] "5 more minutes" snooze straight from the notification
 - [ ] Live Activity countdown on the lock screen
 - [ ] Mac menu bar companion that starts the break from your laptop

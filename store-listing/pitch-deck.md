@@ -38,7 +38,7 @@ Sopela, Bizkaia
 
 ### Now — iOS app (live MVP)
 
-1. **Work modes** — Code (50 min), Review (25 min), Debug Sprint (90 min), with a drift-proof background timer
+1. **Focus timer** — one-tap 45-minute sessions (custom focus and break length in Pro), with a drift-proof background timer
 2. **Automatic break routing** — when the session ends, a notification leads straight into the break
 3. **Follow-along mobility** — 3 exercises × 40 s from a library of 18 filmed floor exercises (neck & upper back, hips, core), designed by a certified instructor
 4. **Freemium** — free tier rotates 6 exercises; Pro is a one-time purchase
@@ -89,14 +89,14 @@ Sopela, Bizkaia
 |------|---------|
 | Product | Desktop companion (enforced breaks), seated/standing exercise variants |
 | Content Production | Professional filming, on-screen cues and audio coaching for every exercise |
-| Consulting & Design | UI/UX polish of the Cyberpunk/Engineering aesthetic |
+| Consulting & Design | UI/UX design, accessibility and onboarding |
 | Legal & Launch | Formation of SL in Bizkaia, IP protection, Go-To-Market strategy |
 
 ---
 
 ## Slide 7 — Demo & Contact
 
-# Let's Refactor Developer Health
+# Healthy developers, sustainable careers
 
 **[QR Code — Live MVP Demo]**
 *30-second Loom: working app on iPhone — timer → notification → follow-along break*

@@ -16,6 +16,7 @@ interface PaywallModalProps {
 }
 
 const PRO_FEATURES = [
+  'Custom timer — set your own focus and break length',
   'Targeted zone breaks — pick Neck, Hips, or Full Body on demand',
   'All 18 exercises in every break (free rotates 6)',
   'Recovery streak tracking',
@@ -135,7 +136,7 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
           {/* Header */}
           <View className="mb-6">
             <Text className="font-mono text-neon-green text-xs tracking-widest uppercase mb-2">
-              // SYSTEM UPGRADE
+              // SUSTAIN PRO
             </Text>
             <Text className="text-white text-2xl font-bold mb-2">
               Unlock Full Recovery

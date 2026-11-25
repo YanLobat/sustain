@@ -5,12 +5,14 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { pickEncouragement } from '@/constants/exercises';
 import { useStreak } from '@/hooks/useStreak';
 import { getLastWorkMode } from '@/hooks/useLastWorkMode';
+import { useReviewPrompt } from '@/hooks/useReviewPrompt';
 
 export default function BreakCompleteScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ source?: string }>();
+  const params = useLocalSearchParams<{ source?: string; followed?: string }>();
   const message = useMemo(() => pickEncouragement(), []);
   const { recordCompletion } = useStreak();
+  useReviewPrompt(params.followed === '1');
 
   // Only offer "back to work" when this break came from an actual work
   // timer — a manual Quick Relief break has no session to resume.
@@ -42,7 +44,7 @@ export default function BreakCompleteScreen() {
         <FontAwesome name="check" size={32} color="#00FF88" />
       </View>
 
-      <Text className="font-mono text-neon-green text-xs tracking-widest uppercase mb-3">
+      <Text className="font-mono text-neon-green text-xs tracking-widest pr-1 uppercase mb-3">
         // RECOVERY COMPLETE
       </Text>
 
@@ -63,7 +65,7 @@ export default function BreakCompleteScreen() {
             <View className="flex-row items-center gap-3">
               <FontAwesome name="bolt" size={16} color="#0A0A0F" />
               <Text className="text-surface font-bold text-lg">
-                Back to Work — {lastWorkMode.modeLabel}
+                Back to Work — {lastWorkMode.workMinutes} min
               </Text>
             </View>
           </Pressable>

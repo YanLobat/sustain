@@ -5,7 +5,7 @@ import { Stack, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useProStore } from '@/stores/useProStore';
 import {
@@ -93,6 +93,12 @@ export default function RootLayout() {
 
   useEffect(() => {
     useProStore.getState().initRevenueCat();
+    // Pick up a purchase, restore or refund that landed while the app was in
+    // the background — no relaunch needed.
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') useProStore.getState().refreshEntitlement();
+    });
+    return () => sub.remove();
   }, []);
 
   // Tapping the "work session complete" push should drop the user straight
@@ -101,6 +107,9 @@ export default function RootLayout() {
   // the previous app process is picked back up on launch.
   const handledNotificationIdRef = useRef<string | null>(null);
   useEffect(() => {
+    // The navigator only mounts once fonts are loaded (see below) — wait for
+    // it, since navigating before it exists throws.
+    if (!loaded) return;
     let active = true;
 
     const goToBreak = (response: Notifications.NotificationResponse) => {
@@ -133,8 +142,6 @@ export default function RootLayout() {
       });
     };
 
-    // Async on purpose: by the time it resolves, the navigator below has
-    // mounted (navigating before that throws).
     Notifications.getLastNotificationResponseAsync().then((response) => {
       if (!active) return;
       if (response && goToBreak(response)) return;
@@ -146,10 +153,14 @@ export default function RootLayout() {
       active = false;
       sub.remove();
     };
-  }, [router]);
+  }, [router, loaded]);
 
-  // The navigator must render from the very first frame — the splash screen
-  // covers the UI until fonts are ready.
+  // Render nothing (the splash screen stays up) until SpaceMono is loaded:
+  // iOS sizes text with whatever font it has at first layout and doesn't
+  // re-measure when the custom font arrives, which clipped the ends of the
+  // wider monospace labels ("// SUSTAI", "45 mi").
+  if (!loaded) return null;
+
   return (
     <SafeAreaProvider>
       <ThemeProvider value={AppTheme}>

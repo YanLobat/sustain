@@ -16,15 +16,15 @@ Show HN: Sustain – a focus timer that ends every session with a 2-minute mobil
 **Body:**
 I've been a software engineer for 14 years, and I'm also a certified yoga instructor. After a run of long coding days left my neck and wrists complaining, I noticed my Pomodoro breaks were just me scrolling my phone.
 
-Sustain is a focus timer (Code 50 / Review 25 / Debug Sprint 90 min) that, when the session ends, walks you through three follow-along exercises — about two minutes, each clip looping for 40 seconds so you can actually do it, not just watch it. I filmed all 18 exercises myself: neck & upper back, hips, and core.
+Sustain is a focus timer (45 minutes by default) that, when the session ends, walks you through three follow-along exercises — about two minutes, each clip looping for 40 seconds so you can actually do it, not just watch it. I filmed all 18 exercises myself: neck & upper back, hips, and core.
 
 Honest caveat: it's floor work — you need a mat and a bit of space. It's built for people working from home, not an open-plan office. Seated variants are on the list.
 
 Tech: React Native + Expo, NativeWind, Zustand + MMKV. The timer uses wall-clock math plus a scheduled local notification, so it survives the phone sleeping or the app being killed, and picks the session back up on relaunch.
 
-Free tier rotates 6 exercises. Pro is a one-time $19.99 purchase (no subscription): all 18 exercises, on-demand zone breaks, streak tracking.
+Free tier rotates 6 exercises. Pro is a one-time $19.99 purchase (no subscription): custom focus and break length, all 18 exercises, on-demand zone breaks, streak tracking.
 
-What I'd love feedback on: are 50/25/90 the right defaults, and is 2 minutes long enough to feel worth it?
+What I'd love feedback on: is 45 minutes the right default, and is 2 minutes long enough to feel worth it?
 
 [YOUR_LINK]
 
@@ -41,10 +41,10 @@ Hey r/SideProject! Sharing my latest build: Sustain.
 The problem: generic Pomodoro apps give you a break but no idea what to do with it — so it turns into phone time.
 
 **What it does:**
-- Pick a work mode (Code 50 / Review 25 / Debug 90 min)
+- Tap Start for a 45-minute focus session (Pro: set your own length)
 - When the timer ends: three follow-along floor exercises, ~2 minutes
 - Zones: neck & upper back, hips, core
-- Free tier rotates 6 exercises; Pro ($19.99 one-time) unlocks all 18 + on-demand zone breaks
+- Free tier rotates 6 exercises; Pro ($19.99 one-time) unlocks a custom timer, all 18 + on-demand zone breaks
 
 Heads-up: it's real floor work (mat recommended), so it's best for WFH.
 
@@ -69,10 +69,7 @@ The problem with timers: they tell you WHEN to take a break, never WHAT to do in
 And big stretching apps want 20 minutes. Between commits you have two.
 
 **Tweet 3:**
-3 work modes:
-• Code Mode — 50 min
-• Review Mode — 25 min
-• Debug Sprint — 90 min
+One tap: 45 minutes of focus.
 
 When the timer ends → 3 follow-along exercises, 40 seconds each. Back to work.
 
@@ -90,8 +87,8 @@ The timer uses wall-clock math + a scheduled notification — accurate when the 
 Small thing. Big difference.
 
 **Tweet 6:**
-Free: all modes, breaks rotate 6 exercises
-Pro: all 18 + on-demand zone breaks — $19.99 once, no subscription
+Free: 45-min focus + 2-min breaks, rotating 6 exercises
+Pro: custom timer, all 18 + on-demand zone breaks — $19.99 once, no subscription
 
 Built with React Native, NativeWind, Zustand.
 
@@ -109,7 +106,7 @@ A focus timer that ends every session with a 2-minute mobility break.
 **Description:**
 You've optimized your IDE, your keyboard, your workflow. Your breaks are still phone time.
 
-Sustain is a focus timer for developers: pick a work mode (Code / Review / Debug Sprint), and when it ends you're walked through three follow-along floor exercises for the neck, upper back, hips and core — about two minutes, then back to work.
+Sustain is a focus timer for developers: start a 45-minute session, and when it ends you're walked through three follow-along floor exercises for the neck, upper back, hips and core — about two minutes, then back to work.
 
 18 exercises filmed by an engineer who's also a yoga instructor. Free tier rotates 6; Pro is a one-time purchase.
 
@@ -134,7 +131,7 @@ So I built Sustain — a focus timer that routes you into a 2-minute follow-alon
 
 Not a meditation app. Not another Pomodoro clone. Real floor mobility work, filmed by me (14 years in engineering, certified yoga instructor):
 
-✓ 3 work modes (Code / Review / Debug) with different session lengths
+✓ One-tap 45-minute focus sessions (custom lengths in Pro)
 ✓ 18 follow-along exercises for the neck, upper back, hips and core
 ✓ Wall-clock accurate timer that works even when your phone sleeps
 ✓ Free tier; Pro is a one-time purchase, no subscription

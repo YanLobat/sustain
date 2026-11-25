@@ -1,15 +1,25 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StatusBar, Alert } from 'react-native';
+import { View, Text, Pressable, ScrollView, StatusBar, Alert, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { clsx } from 'clsx';
-import { WORK_MODES } from '@/constants/workModes';
-import { BREAK_MINUTES, ZONE_LABELS, ZONE_SUBTITLES } from '@/constants/exercises';
+import { ZONE_LABELS, ZONE_SUBTITLES } from '@/constants/exercises';
+import {
+  FREE_BREAK_MINUTES,
+  getCustomTimer,
+  getTimerSettings,
+  saveCustomTimer,
+  type TimerSettings,
+} from '@/constants/timer';
 import { useProStore } from '@/stores/useProStore';
+import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '@/constants/links';
 import { PaywallModal } from '@/components/PaywallModal';
 import { ActivityGrid } from '@/components/ActivityGrid';
+import { TimerSetup } from '@/components/TimerSetup';
+import { Onboarding } from '@/components/Onboarding';
+import { useOnboarding } from '@/hooks/useOnboarding';
 import { getCompletionCount, getStreakDates, getTodayCount } from '@/hooks/useStreak';
 import type { ExerciseZone } from '@/types';
 
@@ -31,10 +41,16 @@ const ZONE_ICONS: Record<ExerciseZone, React.ComponentProps<typeof FontAwesome>[
 export default function DashboardScreen() {
   const router = useRouter();
   const isPro = useProStore((s) => s.isPro);
-  const [selectedModeId, setSelectedModeId] = useState(WORK_MODES[0].id);
   const [paywallVisible, setPaywallVisible] = useState(false);
+  const onboarding = useOnboarding();
 
-  const selectedMode = WORK_MODES.find((m) => m.id === selectedModeId)!;
+  // Pro edits a saved custom timer; free always gets the standard session.
+  const [customTimer, setCustomTimer] = useState(getCustomTimer);
+  const settings = isPro ? customTimer : getTimerSettings(false);
+  const handleTimerChange = (next: TimerSettings) => {
+    setCustomTimer(next);
+    saveCustomTimer(next);
+  };
 
   // The dashboard stays mounted under the stack, so re-read the local log
   // every time it comes back into view.
@@ -49,8 +65,8 @@ export default function DashboardScreen() {
     router.push({
       pathname: '/focus',
       params: {
-        workMinutes: String(selectedMode.workMinutes),
-        modeLabel: selectedMode.label,
+        workMinutes: String(settings.workMinutes),
+        modeLabel: `${settings.workMinutes}-min focus`,
       },
     });
   };
@@ -70,6 +86,17 @@ export default function DashboardScreen() {
     });
   };
 
+  if (!onboarding.done) {
+    return (
+      <Onboarding
+        onDone={(tryNow) => {
+          onboarding.finish();
+          if (tryNow) handleTryNow();
+        }}
+      />
+    );
+  }
+
   return (
     <SafeAreaView className="flex-1 bg-surface" edges={['top']}>
       <StatusBar barStyle="light-content" />
@@ -80,10 +107,19 @@ export default function DashboardScreen() {
       >
         {/* Header */}
         <View className="mb-8">
-          <View className="flex-row items-center justify-between mb-1">
-            <Text className="font-mono text-neon-green text-xs tracking-widest uppercase">
-              // SUSTAIN
-            </Text>
+          <View className="flex-row items-center justify-between">
+            <View className="flex-row items-center gap-2">
+              <Text className="font-mono text-neon-green text-xs tracking-widest pr-1 uppercase">
+                // SUSTAIN
+              </Text>
+              {isPro && (
+                <View className="bg-neon-green/20 rounded-full px-2 py-0.5">
+                  <Text className="text-neon-green text-[10px] font-bold uppercase tracking-wider">
+                    Pro
+                  </Text>
+                </View>
+              )}
+            </View>
             <View className="flex-row items-center gap-1.5 bg-surface-overlay rounded-full px-3 py-1">
               <FontAwesome name="check-circle" size={10} color="#00FF88" />
               <Text className="text-white text-xs font-mono">
@@ -91,12 +127,9 @@ export default function DashboardScreen() {
               </Text>
             </View>
           </View>
-          <Text className="text-white text-2xl font-bold">
-            System Status: Ready
-          </Text>
         </View>
 
-        {/* First run — show the payoff before asking for a 25+ minute session */}
+        {/* First run — show the payoff before asking for a full session */}
         {stats.completionCount === 0 && (
           <Pressable
             onPress={handleTryNow}
@@ -105,7 +138,7 @@ export default function DashboardScreen() {
           >
             <View className="flex-1">
               <Text className="text-white font-bold text-base">
-                New here? Try a {BREAK_MINUTES}-minute reset now
+                New here? Try a {FREE_BREAK_MINUTES}-minute reset now
               </Text>
               <Text className="text-muted text-xs mt-1">
                 Three follow-along moves on the floor — this is what every break looks like.
@@ -115,41 +148,12 @@ export default function DashboardScreen() {
           </Pressable>
         )}
 
-        {/* Work Mode Selector */}
-        <View className="mb-6">
-          <Text className="text-muted text-xs uppercase tracking-wider mb-3 font-mono">
-            Select Work Mode
-          </Text>
-          <View className="flex-row gap-2">
-            {WORK_MODES.map((mode) => {
-              const isActive = mode.id === selectedModeId;
-              return (
-                <Pressable
-                  key={mode.id}
-                  onPress={() => setSelectedModeId(mode.id)}
-                  className={clsx(
-                    'flex-1 rounded-xl py-3 px-2 items-center border-2',
-                    isActive
-                      ? 'border-neon-green bg-neon-green/10'
-                      : 'border-surface-overlay bg-surface-raised',
-                  )}
-                >
-                  <Text
-                    className={clsx(
-                      'font-bold text-xs',
-                      isActive ? 'text-neon-green' : 'text-white',
-                    )}
-                  >
-                    {mode.label}
-                  </Text>
-                  <Text className="text-muted text-[10px] mt-1 font-mono">
-                    {mode.workMinutes} min
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
+        <TimerSetup
+          isPro={isPro}
+          settings={settings}
+          onChange={handleTimerChange}
+          onLockedPress={() => setPaywallVisible(true)}
+        />
 
         {/* Start Button */}
         <Pressable
@@ -164,18 +168,18 @@ export default function DashboardScreen() {
             </Text>
           </View>
           <Text className="text-surface/60 text-xs mt-1 font-mono">
-            {selectedMode.workMinutes} min deep work → {BREAK_MINUTES}-min reset
+            {settings.workMinutes} min deep work → {settings.breakMinutes}-min reset
           </Text>
         </Pressable>
 
         {/* Quick Targeted Relief */}
         <View className="mb-4">
           <View className="flex-row items-center justify-between mb-1">
-            <Text className="text-muted text-xs uppercase tracking-wider font-mono">
+            <Text className="text-muted text-xs uppercase tracking-wider pr-1 font-mono">
               Quick Targeted Relief
             </Text>
             {!isPro && (
-              <View className="bg-neon-amber/15 rounded-full px-2 py-0.5">
+              <View className="bg-neon-amber/20 rounded-full px-2 py-0.5">
                 <Text className="text-neon-amber text-[10px] font-bold uppercase tracking-wider">
                   Pro
                 </Text>
@@ -226,7 +230,7 @@ export default function DashboardScreen() {
                 </Text>
               </View>
               {!isPro ? (
-                <View className="bg-neon-amber/15 rounded-full px-3 py-1">
+                <View className="bg-neon-amber/20 rounded-full px-3 py-1">
                   <Text className="text-neon-amber text-[10px] font-bold uppercase tracking-wider">
                     PRO
                   </Text>
@@ -244,6 +248,43 @@ export default function DashboardScreen() {
           locked={!isPro}
           onLockedPress={() => setPaywallVisible(true)}
         />
+
+        {/* Plan */}
+        <Pressable
+          onPress={isPro ? undefined : () => setPaywallVisible(true)}
+          disabled={isPro}
+          accessibilityRole={isPro ? 'text' : 'button'}
+          className="flex-row items-center rounded-2xl p-4 mb-6 bg-surface-overlay active:opacity-80"
+        >
+          <FontAwesome
+            name={isPro ? 'check-circle' : 'unlock-alt'}
+            size={18}
+            color={isPro ? '#00FF88' : '#FFB800'}
+          />
+          <View className="flex-1 ml-3">
+            <Text className="text-white font-bold text-sm">
+              {isPro ? 'Sustain Pro · Lifetime' : 'Free plan'}
+            </Text>
+            <Text className="text-muted text-xs mt-0.5">
+              {isPro
+                ? 'Every exercise and zone is unlocked. Thank you!'
+                : 'Unlock all 18 exercises, zone breaks and streaks — or restore a purchase.'}
+            </Text>
+          </View>
+          {!isPro && <FontAwesome name="chevron-right" size={14} color="#8B93A7" />}
+        </Pressable>
+
+        <View className="flex-row justify-center gap-6 mb-4">
+          <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} accessibilityRole="link">
+            <Text className="text-muted text-xs underline">Privacy Policy</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Sustain`)}
+            accessibilityRole="link"
+          >
+            <Text className="text-muted text-xs underline">Contact</Text>
+          </Pressable>
+        </View>
 
         <Text className="text-muted/70 text-[11px] leading-4 text-center">
           Sustain is not medical advice. If a movement causes pain, stop and

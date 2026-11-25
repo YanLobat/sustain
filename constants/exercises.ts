@@ -147,13 +147,6 @@ export const EXERCISES: Exercise[] = [
   },
 ];
 
-export const VIDEOS_PER_BREAK = 3;
-/** Follow-along time per exercise — the clip loops until it runs out. Long
- * enough to get down on the mat and hold, and to see the longest (~39s)
- * clip play through at least once. */
-export const EXERCISE_SECONDS = 40;
-/** Whole break, rounded for copy: "2-min reset". */
-export const BREAK_MINUTES = Math.round((VIDEOS_PER_BREAK * EXERCISE_SECONDS) / 60);
 export const FREE_EXERCISES = EXERCISES.filter((e) => e.tier === 'free');
 
 /** Fisher–Yates shuffle — does not mutate the input array. */
@@ -168,17 +161,11 @@ function shuffle<T>(items: T[]): T[] {
 
 /**
  * No-repeat "deck" per pool (free auto / Pro auto / each zone), persisted in
- * MMKV.
- *
- * The free and zone pools only have 6 clips and a break deals 3, so a literal "no repeats
- * for 3 sessions" is mathematically impossible (6 ÷ 3 = 2) — there just
- * aren't 9 distinct clips to hand out. What we *can* guarantee, and do:
- *   - Session 1 and 2 are dealt from one shuffle of the full 6-clip pool,
- *     split in half — zero overlap between them, guaranteed.
- *   - When the deck runs out (every 2 sessions), it's reshuffled, retrying
- *     until the new deck's first 3 aren't the exact same set as the last
- *     3 just shown — so session 3 can't be an identical repeat of session 2.
- *   - Beyond that it's a fresh shuffle each time, same as before.
+ * MMKV. Breaks deal from one shuffle of the pool until it runs out, so
+ * consecutive breaks don't overlap; on reshuffle the new deck is retried
+ * (a few times) so it doesn't open with the exact set just shown.
+ * A break deals 3–6 clips (see `breakPlan`), and the free and zone pools
+ * hold 6 — so longer Pro breaks simply cycle the deck faster.
  */
 interface Deck {
   order: string[];
@@ -214,13 +201,14 @@ function sameIdSet(a: string[], b: string[]): boolean {
 }
 
 /** Shuffle the pool, retrying (a handful of times) if the deck would open
- * with the exact same 3 ids that were just dealt. */
-function freshDeck(poolIds: string[], avoidLeadingSet: string[]): string[] {
+ * with the exact same ids that were just dealt. */
+function freshDeck(poolIds: string[], avoidLeadingSet: string[], count: number): string[] {
   let order = shuffle(poolIds);
   let attempts = 0;
   while (
-    avoidLeadingSet.length === VIDEOS_PER_BREAK &&
-    sameIdSet(order.slice(0, VIDEOS_PER_BREAK), avoidLeadingSet) &&
+    avoidLeadingSet.length === count &&
+    count < poolIds.length &&
+    sameIdSet(order.slice(0, count), avoidLeadingSet) &&
     attempts < 5
   ) {
     order = shuffle(poolIds);
@@ -241,6 +229,7 @@ export function pickBreakVideos(
   source: BreakSource,
   zone: ExerciseZone | undefined,
   isPro: boolean,
+  count: number,
 ): Exercise[] {
   const isZone = source === 'zone' && zone;
   const pool = isZone
@@ -251,6 +240,7 @@ export function pickBreakVideos(
   const poolIds = pool.map((e) => e.id);
   const poolKey = isZone ? `zone:${zone}` : isPro ? 'auto:pro' : 'auto';
   const byId = new Map(pool.map((e) => [e.id, e]));
+  const n = Math.min(count, poolIds.length);
 
   let deck = loadDeck(poolKey);
 
@@ -260,15 +250,13 @@ export function pickBreakVideos(
   }
 
   // Deck exhausted — reshuffle, avoiding an exact repeat of the last deal.
-  if (deck.cursor + VIDEOS_PER_BREAK > deck.order.length) {
-    const lastDealt = deck.order.slice(
-      Math.max(0, deck.order.length - VIDEOS_PER_BREAK),
-    );
-    deck = { order: freshDeck(poolIds, lastDealt), cursor: 0 };
+  if (deck.cursor + n > deck.order.length) {
+    const lastDealt = deck.order.slice(Math.max(0, deck.cursor - n), deck.cursor);
+    deck = { order: freshDeck(poolIds, lastDealt, n), cursor: 0 };
   }
 
-  const dealt = deck.order.slice(deck.cursor, deck.cursor + VIDEOS_PER_BREAK);
-  deck.cursor += VIDEOS_PER_BREAK;
+  const dealt = deck.order.slice(deck.cursor, deck.cursor + n);
+  deck.cursor += n;
   saveDeck(poolKey, deck);
 
   return dealt.map((id) => byId.get(id)!);
@@ -279,7 +267,7 @@ export const ENCOURAGEMENTS: string[] = [
   "That's the move. Small breaks, big compounding gains.",
   "Solid recovery rep. Back to it with a clearer head.",
   "You showed up for yourself. That's the whole game.",
-  "Loosened up and locked in. Let's keep shipping.",
+  "Loosened up and locked in. Back to it.",
   "Recovery complete. Your future self says thanks.",
   "That's how sustainable careers are built — one break at a time.",
   "Nicely done. Fresh posture, fresh focus.",
