@@ -21,8 +21,8 @@ THE WORK TIMER
 3. You can end the session at any time with the × button. It is not necessary to wait for the full session to evaluate the break screens; the "Try a 2-minute reset" card shows the same break flow.
 
 IN-APP PURCHASE
-- One non-consumable product: "Sustain Pro — Lifetime" (com.yanlavryushev.sustain.pro.lifetime). No subscriptions.
-- To open the paywall: tap any zone under "Quick Targeted Relief" (Neck, Hips, Full Body) or the "Recovery Streak" card.
+- One non-consumable product: "Lifetime license" (com.yanlavryushev.sustain.pro.lifetime). No subscriptions.
+- To open the paywall: tap any zone under "Quick Targeted Relief" (Neck, Hips, Full Body), the "Custom timer · Pro" badge, the "Free plan" card, or the "Recovery Streak" card.
 - Pro unlocks: a custom timer (focus 10–120 min, break 2–6 min), on-demand zone breaks, all 18 exercises in every break (free rotates 6), and streak tracking.
 - "Restore Purchases" is on the paywall.
 
