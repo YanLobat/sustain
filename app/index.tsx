@@ -19,7 +19,7 @@ import { PaywallModal } from '@/components/PaywallModal';
 import { ActivityGrid } from '@/components/ActivityGrid';
 import { TimerSetup } from '@/components/TimerSetup';
 import { Onboarding } from '@/components/Onboarding';
-import { useOnboarding } from '@/hooks/useOnboarding';
+import { takeIntroPaywall, useOnboarding } from '@/hooks/useOnboarding';
 import { getCompletionCount, getStreakDates, getTodayCount } from '@/hooks/useStreak';
 import type { ExerciseZone } from '@/types';
 
@@ -42,6 +42,11 @@ export default function DashboardScreen() {
   const router = useRouter();
   const isPro = useProStore((s) => s.isPro);
   const [paywallVisible, setPaywallVisible] = useState(false);
+  const [paywallContext, setPaywallContext] = useState<'default' | 'intro'>('default');
+  const openPaywall = (context: 'default' | 'intro' = 'default') => {
+    setPaywallContext(context);
+    setPaywallVisible(true);
+  };
   const onboarding = useOnboarding();
 
   // Pro edits a saved custom timer; free always gets the standard session.
@@ -58,6 +63,12 @@ export default function DashboardScreen() {
   useFocusEffect(
     useCallback(() => {
       setStats(loadStats());
+      // After onboarding — and after the first reset, if they took one —
+      // offer Pro once, framed around what stays free.
+      if (takeIntroPaywall() && !useProStore.getState().isPro) {
+        setPaywallContext('intro');
+        setPaywallVisible(true);
+      }
     }, []),
   );
 
@@ -77,7 +88,7 @@ export default function DashboardScreen() {
 
   const handleZonePress = (zone: ExerciseZone) => {
     if (!isPro) {
-      setPaywallVisible(true);
+      openPaywall();
       return;
     }
     router.push({
@@ -91,7 +102,11 @@ export default function DashboardScreen() {
       <Onboarding
         onDone={(tryNow) => {
           onboarding.finish();
-          if (tryNow) handleTryNow();
+          if (tryNow) {
+            handleTryNow();
+          } else if (takeIntroPaywall() && !isPro) {
+            openPaywall('intro');
+          }
         }}
       />
     );
@@ -152,7 +167,7 @@ export default function DashboardScreen() {
           isPro={isPro}
           settings={settings}
           onChange={handleTimerChange}
-          onLockedPress={() => setPaywallVisible(true)}
+          onLockedPress={() => openPaywall()}
         />
 
         {/* Start Button */}
@@ -246,12 +261,12 @@ export default function DashboardScreen() {
         <ActivityGrid
           activeDays={stats.activeDays}
           locked={!isPro}
-          onLockedPress={() => setPaywallVisible(true)}
+          onLockedPress={() => openPaywall()}
         />
 
         {/* Plan */}
         <Pressable
-          onPress={isPro ? undefined : () => setPaywallVisible(true)}
+          onPress={isPro ? undefined : () => openPaywall()}
           disabled={isPro}
           accessibilityRole={isPro ? 'text' : 'button'}
           className="flex-row items-center rounded-2xl p-4 mb-6 bg-surface-overlay active:opacity-80"
@@ -300,6 +315,7 @@ export default function DashboardScreen() {
 
       <PaywallModal
         visible={paywallVisible}
+        context={paywallContext}
         onClose={() => setPaywallVisible(false)}
       />
     </SafeAreaView>

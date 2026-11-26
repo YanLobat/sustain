@@ -29,13 +29,13 @@ Each clip loops with a countdown, the exercise name and a one-line cue while you
 
 ### Exercise Library
 
-18 filmed exercises across three zones, 6 per zone:
+18 filmed exercises across three zones:
 
 | Zone | Focus | Free | Pro |
 |------|-------|------|-----|
-| Desk Neck & Upper Back | Neck, shoulders, thoracic spine | 2 | 4 |
-| Hip Decompress | Hips after hours in a chair | 2 | 4 |
-| Full Body Reboot | Core stability + a mix of everything | 2 | 4 |
+| Desk Neck & Upper Back | Neck, shoulders, thoracic spine | 3 | 2 |
+| Hip Decompress | Hips after hours in a chair | 2 | 5 |
+| Full Body Reboot | Core stability + a mix of everything | 1 | 5 |
 
 ---
 
@@ -66,7 +66,7 @@ Sustain is not medical advice. If a movement causes pain, stop and check with a 
 
 | Plan | Price | What you get |
 |------|-------|-------|
-| Free | $0 | 45-min focus + 2-min breaks; breaks rotate 6 exercises (2 per zone) |
+| Free | $0 | 45-min focus + 2-min breaks; breaks rotate the 6 free exercises |
 | Pro Lifetime | $19.99 one-time | Custom focus & break length, all 18 exercises in every break, on-demand zone breaks (Neck / Hips / Full Body), recovery streak tracking |
 
 No subscription. The price shown in the app always comes from the App Store in your local currency.

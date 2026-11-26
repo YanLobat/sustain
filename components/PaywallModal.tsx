@@ -9,16 +9,34 @@ import {
 } from 'react-native';
 import Purchases, { PURCHASES_ERROR_CODE } from 'react-native-purchases';
 import { usePurchases, PRODUCT_CATALOG } from '@/hooks/usePurchases';
+import { FREE_BREAK_MINUTES, FREE_WORK_MINUTES } from '@/constants/timer';
+import { EXERCISES, FREE_EXERCISES } from '@/constants/exercises';
 
 interface PaywallModalProps {
   visible: boolean;
   onClose: () => void;
+  /** `intro` — the one-time offer right after onboarding: explains what stays
+   * free before pitching Pro, and closes with "Continue with Free". */
+  context?: 'default' | 'intro';
 }
+
+const COPY = {
+  default: {
+    title: 'Unlock Full Recovery',
+    body: 'Every exercise, every zone — one payment, no subscription.',
+    dismiss: 'Not now',
+  },
+  intro: {
+    title: 'The basics are free. For good.',
+    body: `${FREE_WORK_MINUTES}-minute focus, ${FREE_BREAK_MINUTES}-minute breaks and ${FREE_EXERCISES.length} rotating exercises cost nothing, ever. Pro makes Sustain fit your day — one payment, no subscription.`,
+    dismiss: 'Continue with Free',
+  },
+} as const;
 
 const PRO_FEATURES = [
   'Custom timer — set your own focus and break length',
   'Targeted zone breaks — pick Neck, Hips, or Full Body on demand',
-  'All 18 exercises in every break (free rotates 6)',
+  `All ${EXERCISES.length} exercises — free rotates ${FREE_EXERCISES.length}`,
   'Recovery streak tracking',
 ];
 
@@ -79,7 +97,8 @@ async function showError(title: string, err: unknown) {
   );
 }
 
-export function PaywallModal({ visible, onClose }: PaywallModalProps) {
+export function PaywallModal({ visible, onClose, context = 'default' }: PaywallModalProps) {
+  const copy = COPY[context];
   const {
     purchase,
     restore,
@@ -139,10 +158,10 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
               // SUSTAIN PRO
             </Text>
             <Text className="text-white text-2xl font-bold mb-2">
-              Unlock Full Recovery
+              {copy.title}
             </Text>
             <Text className="text-muted text-base leading-6">
-              Every exercise, every zone — one payment, no subscription.
+              {copy.body}
             </Text>
           </View>
 
@@ -202,17 +221,18 @@ export function PaywallModal({ visible, onClose }: PaywallModalProps) {
             )}
           </Pressable>
 
-          {/* Secondary actions */}
-          <View className="flex-row justify-center gap-6">
-            <Pressable onPress={handleRestore} disabled={loading} accessibilityRole="button">
-              <Text className="text-muted text-xs underline">
-                Restore Purchases
-              </Text>
-            </Pressable>
-            <Pressable onPress={onClose} accessibilityRole="button">
-              <Text className="text-muted text-xs underline">Not now</Text>
-            </Pressable>
-          </View>
+          {/* Dismiss — as easy to find as the upgrade button */}
+          <Pressable onPress={onClose} accessibilityRole="button" className="py-3 items-center active:opacity-70">
+            <Text className="text-white text-base font-semibold">{copy.dismiss}</Text>
+          </Pressable>
+          <Pressable
+            onPress={handleRestore}
+            disabled={loading}
+            accessibilityRole="button"
+            className="items-center mt-1"
+          >
+            <Text className="text-muted text-xs underline">Restore Purchases</Text>
+          </Pressable>
         </View>
       </View>
     </Modal>

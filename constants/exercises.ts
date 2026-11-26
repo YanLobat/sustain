@@ -2,8 +2,9 @@ import { mmkv } from '@/stores/storage';
 import type { BreakSource, ExerciseZone, Tier } from '@/types';
 
 /**
- * The 18 filmed exercises, mapped to the 3 anatomical zones they cover.
- * Each zone has 6 clips — 2 free, 4 Pro.
+ * The 18 filmed exercises, mapped to the 3 anatomical zones they cover
+ * (5 neck, 7 hips, 6 full body). Zone breaks are Pro-only; the 6 free clips
+ * are spread across zones and make up every free break.
  *
  * Videos are HEVC re-encodes of the originals in `exerciseVideos/`
  * (720p, CRF 28, no audio) — see README for the ffmpeg command.
@@ -46,10 +47,10 @@ export const EXERCISES: Exercise[] = [
     source: require('../assets/videos/IMG_5662.mp4'),
   },
   {
-    id: 'IMG_5652', zone: 'neck', tier: 'pro',
-    name: 'Kneeling T-Spine Rotation',
-    cue: 'Tall kneeling, hips still — turn slowly from the upper back.',
-    source: require('../assets/videos/IMG_5652.mp4'),
+    id: 'IMG_5656', zone: 'neck', tier: 'free',
+    name: 'Forearm Scapular Push-Up',
+    cue: 'From a forearm plank, push the floor away with your shoulder blades, then sink back slowly.',
+    source: require('../assets/videos/IMG_5656.mp4'),
   },
   {
     id: 'IMG_5658', zone: 'neck', tier: 'pro',
@@ -62,12 +63,6 @@ export const EXERCISES: Exercise[] = [
     name: 'Seated Rotation Reach',
     cue: 'Sit tall, reach and rotate through the ribs, not the lower back.',
     source: require('../assets/videos/IMG_5647.mp4'),
-  },
-  {
-    id: 'IMG_5654', zone: 'neck', tier: 'pro',
-    name: 'Side-Lying Open Book',
-    cue: 'On your side, open the top arm and follow it with your eyes.',
-    source: require('../assets/videos/IMG_5654.mp4'),
   },
 
   // Hip Decompress
@@ -97,8 +92,8 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'IMG_5664', zone: 'hips', tier: 'pro',
-    name: 'Prone Scorpion',
-    cue: 'Face down, arms wide — reach one foot up and across, slow and controlled.',
+    name: 'Half Frog Pose',
+    cue: 'On your belly, bend one knee and draw the heel toward your hip with the same-side hand. Hips stay down.',
     source: require('../assets/videos/IMG_5664.mp4'),
   },
   {
@@ -107,31 +102,37 @@ export const EXERCISES: Exercise[] = [
     cue: 'Front shin across, back leg long — fold forward over the front leg.',
     source: require('../assets/videos/IMG_5665.mp4'),
   },
+  {
+    id: 'IMG_5651', zone: 'hips', tier: 'pro',
+    name: 'Lunge Knee Drops',
+    cue: 'Front knee at 90°, back leg long — lower the back knee to the mat, then lift it again.',
+    source: require('../assets/videos/IMG_5651.mp4'),
+  },
 
   // Full Body Reboot (core & stability)
   {
-    id: 'IMG_5656', zone: 'core', tier: 'free',
-    name: 'Kneeling Forearm Plank',
-    cue: 'Forearms under shoulders, knees down — brace the belly, long spine.',
-    source: require('../assets/videos/IMG_5656.mp4'),
+    id: 'IMG_5653', zone: 'core', tier: 'free',
+    name: 'Toe-Down Bird Dog',
+    cue: 'Reach opposite arm and leg long — arm level with the floor, toes of the straight leg stay on the mat.',
+    source: require('../assets/videos/IMG_5653.mp4'),
   },
   {
-    id: 'IMG_5653', zone: 'core', tier: 'free',
-    name: 'Cat-Cow',
-    cue: 'On hands and knees, round and arch the spine with your breath.',
-    source: require('../assets/videos/IMG_5653.mp4'),
+    id: 'IMG_5652', zone: 'core', tier: 'pro',
+    name: 'Kneeling Step-Out',
+    cue: 'From tall kneeling, step one foot forward, find your balance on one knee, then bring it back.',
+    source: require('../assets/videos/IMG_5652.mp4'),
+  },
+  {
+    id: 'IMG_5654', zone: 'core', tier: 'pro',
+    name: 'Side Plank Crunch',
+    cue: 'Side plank on your forearm — draw the top knee to the top elbow, then reach long again.',
+    source: require('../assets/videos/IMG_5654.mp4'),
   },
   {
     id: 'IMG_5649', zone: 'core', tier: 'pro',
     name: 'Copenhagen Side Plank',
     cue: 'Top leg on the chair, lift the hips and hold. Switch sides halfway.',
     source: require('../assets/videos/IMG_5649.mp4'),
-  },
-  {
-    id: 'IMG_5651', zone: 'core', tier: 'pro',
-    name: 'Bear Hold',
-    cue: 'Knees hover an inch off the floor, flat back, breathe.',
-    source: require('../assets/videos/IMG_5651.mp4'),
   },
   {
     id: 'IMG_5655', zone: 'core', tier: 'pro',

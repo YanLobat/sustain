@@ -36,7 +36,8 @@ export default function BreakVideoScreen() {
     const p = breakPlan(minutes);
     return { plan: p, exercises: pickBreakVideos(source, zone, isPro, p.moves) };
   });
-  const exerciseSeconds = plan.secondsPerMove;
+  // A zone with fewer clips than the plan asks for still fills the break.
+  const exerciseSeconds = Math.round((plan.minutes * 60) / exercises.length);
   const zoneLabel = source === 'zone' && zone ? ZONE_LABELS[zone] : null;
   const videos = exercises;
   const [index, setIndex] = useState(0);
