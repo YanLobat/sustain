@@ -2,7 +2,7 @@
 
 > A focus timer that makes you move. Timed deep-work sessions, each followed by a 2-minute follow-along floor mobility break — built for developers who work from home.
 
-**[Download on App Store](#)** · **[Website](#)**
+**[Download on App Store](https://apps.apple.com/app/sustain-focus-stretch/id6811681932)** · **[Website](https://sustain-focus-app.netlify.app)**
 
 ---
 
