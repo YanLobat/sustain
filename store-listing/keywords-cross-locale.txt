@@ -23,5 +23,8 @@ pomodoro,timer,break,reminder,desk,posture,work,routine,pain,relief,exercise,sit
 ## Spanish (Mexico) — also indexed in the US storefront  [96 bytes]
 tech,rsi,ergonomic,spine,flexibility,wfh,burnout,shoulder,yoga,reset,stiff,chair,coder,developer
 
-## English (U.K.) — indexed in UK/AU/CA/IE etc.  [97 bytes]
-lower,upper,strain,office,programmer,screen,session,deep,workday,fix,injury,prevention,hybrid,sit
+## English (U.K.)  [96 bytes]
+# CORRECTION (Nov 2026): the UK storefront indexes ONLY en-GB, so once this
+# locale exists UK search ignores en-US entirely. This field must carry the
+# core set, not leftovers. Full per-locale list: localizations.md
+pomodoro,timer,break,reminder,desk,posture,work,routine,pain,relief,exercise,sitting,office,home
