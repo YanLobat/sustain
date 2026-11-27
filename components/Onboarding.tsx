@@ -22,7 +22,7 @@ const MOVES = breakPlan(FREE_BREAK_MINUTES).moves;
 const STEPS = [
   {
     title: 'Let your body play again',
-    body: `Focus for ${FREE_WORK_MINUTES} minutes. Move for ${FREE_BREAK_MINUTES}. Repeat. Small breaks that undo hours in a chair.`,
+    body: `Focus for ${FREE_WORK_MINUTES} minutes. Move for ${FREE_BREAK_MINUTES}. Repeat. Small flows for big glows.`,
     cta: 'Continue',
   },
   {

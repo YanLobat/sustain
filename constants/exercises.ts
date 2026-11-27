@@ -93,7 +93,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'IMG_5664', zone: 'hips', tier: 'pro',
     name: 'Half Frog Pose',
-    cue: 'On your belly, bend one knee and draw the heel toward your hip with the same-side hand. Hips stay down.',
+    cue: 'Prop up on the opposite forearm. Draw one heel toward your hip with the same-side hand; hips stay down.',
     source: require('../assets/videos/IMG_5664.mp4'),
   },
   {
@@ -137,7 +137,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'IMG_5655', zone: 'core', tier: 'pro',
     name: 'Dead Bug',
-    cue: 'Low back pressed down — lower the opposite arm and leg slowly.',
+    cue: 'Arms up, then overhead. Pelvis tucked, low abs lightly braced — straighten one leg at a time.',
     source: require('../assets/videos/IMG_5655.mp4'),
   },
   {
