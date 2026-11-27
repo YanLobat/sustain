@@ -14,7 +14,7 @@ are floor work, and name the price. HN and Reddit will check.
 Show HN: Sustain – a focus timer that ends every session with a 2-minute mobility break
 
 **Body:**
-I've been a software engineer for 14 years, and I'm also a certified yoga instructor. After a run of long coding days left my neck and wrists complaining, I noticed my Pomodoro breaks were just me scrolling my phone.
+I've been a software engineer for 14 years, and I went through yoga teacher training on the side. After a run of long coding days left my neck and wrists complaining, I noticed my Pomodoro breaks were just me scrolling my phone.
 
 Sustain is a focus timer (45 minutes by default) that, when the session ends, walks you through three follow-along exercises — about two minutes, each clip looping for 40 seconds so you can actually do it, not just watch it. I filmed all 18 exercises myself: neck & upper back, hips, and core.
 
@@ -74,7 +74,7 @@ One tap: 45 minutes of focus.
 When the timer ends → 3 follow-along exercises, 40 seconds each. Back to work.
 
 **Tweet 4:**
-18 exercises, filmed by me (engineer + yoga instructor):
+18 exercises, filmed by me (engineer, yoga teacher training):
 → Neck & upper back
 → Hips
 → Core / full body
@@ -108,7 +108,7 @@ You've optimized your IDE, your keyboard, your workflow. Your breaks are still p
 
 Sustain is a focus timer for developers: start a 45-minute session, and when it ends you're walked through three follow-along floor exercises for the neck, upper back, hips and core — about two minutes, then back to work.
 
-18 exercises filmed by an engineer who's also a yoga instructor. Free tier rotates 6; Pro is a one-time purchase.
+18 exercises filmed by an engineer who went through yoga teacher training. Free tier rotates 6; Pro is a one-time purchase.
 
 ---
 
@@ -129,7 +129,7 @@ After a long stretch of heavy coding days, my neck and wrists started complainin
 
 So I built Sustain — a focus timer that routes you into a 2-minute follow-along mobility break between coding sessions.
 
-Not a meditation app. Not another Pomodoro clone. Real floor mobility work, filmed by me (14 years in engineering, certified yoga instructor):
+Not a meditation app. Not another Pomodoro clone. Real floor mobility work, filmed by me (14 years in engineering, yoga teacher training):
 
 ✓ One-tap 45-minute focus sessions (custom lengths in Pro)
 ✓ 18 follow-along exercises for the neck, upper back, hips and core

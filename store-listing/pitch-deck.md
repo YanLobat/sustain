@@ -16,7 +16,7 @@
 ---
 
 **Ian Lavriushev**
-Senior Fullstack Engineer & Certified Yoga Instructor
+Senior Fullstack Engineer · Yoga Teacher Training
 Sopela, Bizkaia
 
 ---
@@ -40,7 +40,7 @@ Sopela, Bizkaia
 
 1. **Focus timer** — one-tap 45-minute sessions (custom focus and break length in Pro), with a drift-proof background timer
 2. **Automatic break routing** — when the session ends, a notification leads straight into the break
-3. **Follow-along mobility** — 3 exercises × 40 s from a library of 18 filmed floor exercises (neck & upper back, hips, core), designed by a certified instructor
+3. **Follow-along mobility** — 3 exercises × 40 s from a library of 18 filmed floor exercises (neck & upper back, hips, core), designed by the founder (yoga teacher training)
 4. **Freemium** — free tier rotates 6 exercises; Pro is a one-time purchase
 
 ### Next — funded by this grant
@@ -56,7 +56,7 @@ Sopela, Bizkaia
 # The Founder-Market Fit
 
 - **14 Years in Tech** — Senior/Lead Engineer across high-load Fintech startups. I know the pain and the workflow firsthand
-- **Certified Somatic Expert** — Certified Hot Yoga 36 Instructor with 5+ years studying Anatomy Trains and Thai massage techniques. I designed and filmed every exercise in the app
+- **Movement background** — completed Hot Yoga 36 teacher training (exam not taken), 5+ years studying Anatomy Trains and Thai massage techniques. I designed and filmed every exercise in the app
 - **Technical Capability** — iOS MVP built single-handedly (React Native / Expo / TypeScript), with in-app purchases and background timing. No external CTO needed
 
 ---

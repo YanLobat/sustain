@@ -39,6 +39,7 @@
     "alternateName": "Sustain: Focus & Stretch",
     "description": "A focus timer for developers. Each timed deep-work session ends with a 2-minute follow-along floor mobility break: three filmed exercises for the neck, upper back, hips and core.",
     "applicationCategory": "HealthApplication",
+    "author": { "@type": "Person", "name": "Ian Lavriushev" },
     "operatingSystem": "iOS",
     "offers": [
       {
@@ -164,10 +165,27 @@
     .faq-item dd { color: #9CA3AF; font-size: 14px; padding-left: 0; }
 
     footer { padding: 40px 0; text-align: center; color: #8B93A7; font-size: 13px; }
+    footer a { color: #8B93A7; }
+
+    .hero { display: grid; grid-template-columns: 1fr 240px; gap: 40px; align-items: center; }
+    .phone { width: 240px; aspect-ratio: 480 / 1040; border-radius: 28px; overflow: hidden; border: 2px solid rgba(0, 255, 136, 0.35); box-shadow: 0 0 80px rgba(0, 255, 136, 0.12); background: #12121A; }
+    .phone video { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .price-note { color: #8B93A7; font-size: 13px; margin-top: 12px; }
+
+    .author { display: flex; gap: 24px; align-items: flex-start; }
+    .author img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #1A1A25; }
+    .author p { color: #C7CCD6; font-size: 15px; margin-bottom: 12px; }
+    .author .sig { color: #8B93A7; font-size: 13px; }
+
+    .teams { background: #12121A; border: 1px solid #1A1A25; border-radius: 16px; padding: 28px; }
+    .teams p { color: #9CA3AF; font-size: 15px; margin-bottom: 20px; }
 
     @media (max-width: 600px) {
       h1 { font-size: 28px; }
       .modes { grid-template-columns: 1fr !important; }
+      .hero { grid-template-columns: 1fr; gap: 32px; }
+      .phone { margin: 0 auto; }
+      .author { flex-direction: column; }
     }
   </style>
 </head>
@@ -176,12 +194,19 @@
 <div class="container">
 
   <!-- Hero -->
-  <header>
-    <p class="label mono">// Sustain</p>
-    <h1>A focus timer<br>that makes you move</h1>
-    <p class="tagline">Timed deep-work sessions, each followed by a 2-minute follow-along mobility break for your neck, upper back, hips and core. Real floor work, not desk wiggles.</p>
-    <div class="cta-row">
-      <a href="https://apps.apple.com/app/sustain-focus-stretch/id6811681932" class="btn btn-primary">Download on App Store</a>
+  <header class="hero">
+    <div>
+      <p class="label mono">// Sustain</p>
+      <h1>A focus timer<br>that makes you move</h1>
+      <p class="tagline">Timed deep-work sessions, each followed by a 2-minute follow-along mobility break for your neck, upper back, hips and core. Real floor work, not desk wiggles.</p>
+      <div class="cta-row">
+        <a href="https://apps.apple.com/app/sustain-focus-stretch/id6811681932" class="btn btn-primary">Download on App Store</a>
+      </div>
+      <p class="price-note">Free for iPhone · Pro is a one-time $19.99, no subscription</p>
+    </div>
+    <div class="phone">
+      <video src="/demo.mp4" poster="/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Screen recording of Sustain: a 45-minute focus timer, then three follow-along floor exercises"></video>
     </div>
   </header>
 
@@ -237,7 +262,7 @@
       </div>
     </div>
     <p style="margin-top:16px;font-size:13px;color:#8B93A7;">
-      18 exercises filmed by an engineer who is also a certified yoga instructor. Breaks rotate, so you don't get the same set twice in a row.
+      All 18 exercises are filmed and performed by the developer, who went through yoga teacher training. Breaks rotate, so you don't get the same set twice in a row.
     </p>
   </section>
 
@@ -264,6 +289,29 @@
     </dl>
   </section>
 
+  <!-- Author -->
+  <section>
+    <h2>// Who Made This</h2>
+    <div class="author">
+      <img src="/author.jpg" alt="Ian, the developer behind Sustain, sitting in Butterfly pose on a mat" width="96" height="96" />
+      <div>
+        <p>Hi, I'm Ian. I've been a software engineer for 14 years, and I went through yoga teacher training on the side. I never sat the final exam (I was out of the country when it came around), so there's no certificate on my wall. Just years of practice on the mat.</p>
+        <p>Every exercise in Sustain is me, on my own floor. I picked moves that undo what sitting does to the neck, upper back and hips, and kept each break short enough that you'll actually take it.</p>
+        <p class="sig">Questions or feedback: <a href="mailto:yanlavryushev@gmail.com" class="neon">yanlavryushev@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teams -->
+  <section>
+    <h2>// For Teams</h2>
+    <div class="teams">
+      <h3>Sustain for your engineering team</h3>
+      <p>Pro is a one-time $19.99, so most people simply expense it. Running a wellness budget or want it for the whole remote team? Write and we'll sort out the best way to get everyone on Pro.</p>
+      <a href="mailto:yanlavryushev@gmail.com?subject=Sustain%20for%20teams" class="btn btn-secondary">Email about team access</a>
+    </div>
+  </section>
+
   <!-- Pricing -->
   <section>
     <h2>// Pricing</h2>
@@ -285,7 +333,7 @@
 </div>
 
 <footer>
-  <p>Sustain &nbsp;·&nbsp; A focus timer that makes you move &nbsp;·&nbsp; <a href="./privacy.html" style="color:#8B93A7;">Privacy</a></p>
+  <p>Sustain &nbsp;·&nbsp; A focus timer that makes you move &nbsp;·&nbsp; <a href="./privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="mailto:yanlavryushev@gmail.com">Contact</a></p>
 </footer>
 
 </body>

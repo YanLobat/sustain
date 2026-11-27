@@ -27,7 +27,7 @@ IN-APP PURCHASE
 - "Restore Purchases" is on the paywall.
 
 CONTENT
-All exercise videos were filmed by the developer, who is a certified yoga instructor, and are owned by the developer. The videos have no audio track.
+All exercise videos were filmed by the developer, who went through yoga teacher training, and are owned by the developer. The videos have no audio track.
 
 DATA AND PRIVACY
 No account, no analytics, no ads, no tracking. Session history is stored only on the device. Purchases are verified through RevenueCat using an anonymous ID.
