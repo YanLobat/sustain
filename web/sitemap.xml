@@ -3,9 +3,106 @@
   <url>
     <loc>https://sustain-focus.app/</loc>
     <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/sphinx-pose/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/puppy-stretch/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/forearm-scapular-push-up/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/wall-slides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/seated-rotation-reach/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/butterfly-stretch/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/sumo-squat-hold/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/half-kneeling-hip-flexor-stretch/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/adductor-rock-back/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/half-frog-pose/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/pigeon-pose/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/lunge-knee-drops/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/toe-down-bird-dog/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/kneeling-step-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/side-plank-crunch/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/copenhagen-side-plank/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/dead-bug/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sustain-focus.app/exercises/glute-bridge/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sustain-focus.app/privacy.html</loc>
     <lastmod>2026-12-09</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>
