@@ -9,3 +9,10 @@
   to = "https://sustain-focus.app/:splat"
   status = 301
   force = true
+
+# Old Netlify subdomain -> the real domain (avoids duplicate content in search).
+[[redirects]]
+  from = "https://sustain-focus-app.netlify.app/*"
+  to = "https://sustain-focus.app/:splat"
+  status = 301
+  force = true
