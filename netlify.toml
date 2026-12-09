@@ -1,0 +1,11 @@
+# Netlify deploys the static landing page in web/ straight from this repo.
+[build]
+  publish = "web"
+  command = ""
+
+# One canonical host: send www to the apex domain.
+[[redirects]]
+  from = "https://www.sustain-focus.app/*"
+  to = "https://sustain-focus.app/:splat"
+  status = 301
+  force = true

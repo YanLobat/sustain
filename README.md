@@ -2,7 +2,7 @@
 
 > A focus timer that makes you move. Timed deep-work sessions, each followed by a 2-minute follow-along floor mobility break — built for developers who work from home.
 
-**[Download on App Store](https://apps.apple.com/app/sustain-focus-stretch/id6811681932)** · **[Website](https://sustain-focus-app.netlify.app)**
+**[Download on App Store](https://apps.apple.com/app/sustain-focus-stretch/id6811681932)** · **[Website](https://sustain-focus.app)**
 
 ---
 
@@ -99,7 +99,7 @@ No subscription. The price shown in the app always comes from the App Store in y
 ### Install
 
 ```bash
-git clone https://github.com/[YOUR_USERNAME]/sustain
+git clone https://github.com/YanLobat/sustain
 cd sustain
 npm install
 ```

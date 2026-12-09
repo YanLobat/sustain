@@ -56,7 +56,7 @@ Answers for the current build. Cross-check against RevenueCat's own "Apple App P
 
 ## Other required fields
 
-- **Privacy Policy URL:** https://sustain-focus-app.netlify.app/privacy.html
-- **Support URL:** https://sustain-focus-app.netlify.app
+- **Privacy Policy URL:** https://sustain-focus.app/privacy.html
+- **Support URL:** https://sustain-focus.app
 - **Category:** Health & Fitness (primary), Productivity (secondary)
 - **Age rating:** all "None" answers → 4+
