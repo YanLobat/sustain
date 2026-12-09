@@ -23,7 +23,7 @@ export interface BreakPlan {
 
 /**
  * 2 min → 3 × 40s, 3 → 4 × 45s, 4 → 6 × 40s, 5 → 6 × 50s, 6 → 6 × 60s.
- * Never fewer than 3 moves, never more than 6 (the size of a zone pool),
+ * Never fewer than 3 moves, never more than 6 (the free pool; zones hold 4–8),
  * and 40–60s each: long enough to get into position and hold.
  */
 export function breakPlan(minutes: number): BreakPlan {

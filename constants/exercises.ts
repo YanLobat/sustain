@@ -3,7 +3,7 @@ import type { BreakSource, ExerciseZone, Tier } from '@/types';
 
 /**
  * The 18 filmed exercises, mapped to the 3 anatomical zones they cover
- * (5 neck, 7 hips, 6 full body). Zone breaks are Pro-only; the 6 free clips
+ * (4 neck, 8 hips, 6 full body). Zone breaks are Pro-only; the 6 free clips
  * are spread across zones and make up every free break.
  *
  * Videos are HEVC re-encodes of the originals in `exerciseVideos/`
@@ -58,12 +58,6 @@ export const EXERCISES: Exercise[] = [
     cue: 'Arms in a W against the wall, slide up without arching the low back.',
     source: require('../assets/videos/IMG_5658.mp4'),
   },
-  {
-    id: 'IMG_5647', zone: 'neck', tier: 'pro',
-    name: 'Seated Rotation Reach',
-    cue: 'Sit tall, reach and rotate through the ribs, not the lower back.',
-    source: require('../assets/videos/IMG_5647.mp4'),
-  },
 
   // Hip Decompress
   {
@@ -77,6 +71,12 @@ export const EXERCISES: Exercise[] = [
     name: 'Sumo Squat Hold',
     cue: 'Feet wide, toes out — sink the hips and press the knees out.',
     source: require('../assets/videos/IMG_5648.mp4'),
+  },
+  {
+    id: 'IMG_5647', zone: 'hips', tier: 'pro',
+    name: '90/90 Rotation Reach',
+    cue: 'Front leg turns out, back leg turns in. Sit tall — reach and rotate over each leg.',
+    source: require('../assets/videos/IMG_5647.mp4'),
   },
   {
     id: 'IMG_5646', zone: 'hips', tier: 'pro',
@@ -165,8 +165,9 @@ function shuffle<T>(items: T[]): T[] {
  * MMKV. Breaks deal from one shuffle of the pool until it runs out, so
  * consecutive breaks don't overlap; on reshuffle the new deck is retried
  * (a few times) so it doesn't open with the exact set just shown.
- * A break deals 3–6 clips (see `breakPlan`), and the free and zone pools
- * hold 6 — so longer Pro breaks simply cycle the deck faster.
+ * A break deals 3–6 clips (see `breakPlan`), and the free pool holds 6
+ * (zones 4–8) — so longer Pro breaks simply cycle the deck faster, and a
+ * zone smaller than the plan gives each clip more time (see break-video).
  */
 interface Deck {
   order: string[];

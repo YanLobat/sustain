@@ -33,8 +33,8 @@ Each clip loops with a countdown, the exercise name and a one-line cue while you
 
 | Zone | Focus | Free | Pro |
 |------|-------|------|-----|
-| Desk Neck & Upper Back | Neck, shoulders, thoracic spine | 3 | 2 |
-| Hip Decompress | Hips after hours in a chair | 2 | 5 |
+| Desk Neck & Upper Back | Neck, shoulders, thoracic spine | 3 | 1 |
+| Hip Decompress | Hips after hours in a chair | 2 | 6 |
 | Full Body Reboot | Core stability + a mix of everything | 1 | 5 |
 
 ---
