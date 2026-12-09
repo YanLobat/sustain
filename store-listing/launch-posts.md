@@ -1,7 +1,7 @@
 # Launch Post Templates
 
 Copy-paste ready posts for each channel.
-Customize [YOUR_LINK] before posting.
+Each post carries its own `ct=` campaign tag, so App Store Connect → Analytics → Acquisition shows which channel brought downloads. Product Hunt: use `https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=producthunt&mt=8` as the product link.
 
 Ground rules: describe only what ships today, say up front that the exercises
 are floor work, and name the price. HN and Reddit will check.
@@ -26,7 +26,7 @@ Free tier rotates 6 exercises. Pro is a one-time $19.99 purchase (no subscriptio
 
 What I'd love feedback on: is 45 minutes the right default, and is 2 minutes long enough to feel worth it?
 
-[YOUR_LINK]
+https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=hn&mt=8
 
 ---
 
@@ -52,7 +52,7 @@ Heads-up: it's real floor work (mat recommended), so it's best for WFH.
 
 Would appreciate feedback — especially on the session lengths and whether 2-minute breaks feel like enough.
 
-[YOUR_LINK]
+https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=reddit&mt=8
 
 ---
 
@@ -92,7 +92,7 @@ Pro: custom timer, all 18 + on-demand zone breaks — $19.99 once, no subscripti
 
 Built with React Native, NativeWind, Zustand.
 
-[YOUR_LINK]
+https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=twitter&mt=8
 
 If this resonates, RT helps more devs find it 🙏
 
@@ -138,6 +138,60 @@ Not a meditation app. Not another Pomodoro clone. Real floor mobility work, film
 
 Would love feedback from anyone fighting desk stiffness while working from home.
 
-[YOUR_LINK]
+https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=linkedin&mt=8
 
 #developerhealth #sideproject #reactnative #buildinpublic
+
+---
+
+## Telegram (RU) — DevOps channel (~15k)
+
+Posted by the channel owner; one intro line from them, then this text.
+Replace `[ДАТА]` with the last day of the discount.
+
+> Сегодня пост от моего друга Яна, он сделал штуку как раз для нас.
+
+Я 14 лет в разработке, и последние пару лет шея и спина к вечеру стали
+напоминать о себе. Помидорки не спасали: перерыв превращался в залипание
+в телефон.
+
+Сделал себе Sustain — таймер фокуса для iPhone. 45 минут работаешь, потом
+приложение само ведёт тебя по 2-минутной разминке: три упражнения по 40 секунд,
+на видео, делаешь вместе с ним. Все 18 упражнений снимал сам — я ещё прошёл
+обучение на преподавателя йоги.
+
+Честно: это упражнения на полу, нужен коврик. Идеально для удалёнки,
+в опенспейсе будет странно.
+
+Бесплатно: 45/2 и 6 упражнений. Pro — разовая покупка, без подписки: свой
+таймер, все 18 упражнений, отдельные перерывы на шею, бёдра и кор.
+**До [ДАТА] Pro со скидкой 75%.**
+
+Пока только iPhone. Любой фидбек — в комменты или в личку, читаю всё.
+
+https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=tg-devops&mt=8
+
+---
+
+## Telegram (RU) — product / gamedev channel (~1k)
+
+Сделал приложение, которое не даёт мне залипать в телефон между задачами.
+
+Как это обычно бывает: ставишь помидорку, через 25 минут «перерыв» — и вот ты
+уже 15 минут в ленте, а голова ещё более ватная.
+
+Sustain — таймер фокуса для iPhone, где перерыв занят делом. 45 минут
+глубокой работы, потом 2 минуты движения: три упражнения на видео по
+40 секунд, повторяешь за мной. Все 18 упражнений снимал сам (14 лет
+в разработке + обучение на преподавателя йоги).
+
+Что мне самому было важно:
+— никаких аккаунтов и трекинга, всё хранится на телефоне;
+— без подписки: базовая версия бесплатная, Pro — одна покупка;
+— таймер не сбивается, даже если телефон уснул или приложение закрыли.
+
+**До [ДАТА] Pro со скидкой 75%.** Упражнения на полу, нужен коврик. Пока только iPhone.
+
+Буду рад честному фидбеку: что непонятно, что бесит, чего не хватает.
+
+https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=tg-product&mt=8

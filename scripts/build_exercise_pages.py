@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 OUT = WEB / "exercises"
 SITE = "https://sustain-focus.app"
-APP_STORE = "https://apps.apple.com/app/sustain-focus-stretch/id6811681932"
+APP_STORE = "https://apps.apple.com/app/apple-store/id6811681932?pt=128591668&ct=website-exercises&mt=8"
 TODAY = datetime.date.today().isoformat()
 
 ZONES = {
