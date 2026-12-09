@@ -16,3 +16,8 @@
   to = "https://sustain-focus.app/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/exercises/seated-rotation-reach/*"
+  to = "/exercises/90-90-hip-stretch/"
+  status = 301
