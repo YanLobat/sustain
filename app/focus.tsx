@@ -10,6 +10,9 @@ import { getPersistedTimer, useBackgroundTimer } from '@/hooks/useBackgroundTime
 import { saveLastWorkMode } from '@/hooks/useLastWorkMode';
 import { breakPlan, getTimerSettings } from '@/constants/timer';
 import { useProStore } from '@/stores/useProStore';
+import { S } from '@/i18n';
+
+const T = S.focus;
 
 export default function FocusScreen() {
   const router = useRouter();
@@ -46,8 +49,8 @@ export default function FocusScreen() {
     restorePersisted: resuming,
     onComplete: handleWorkComplete,
     notification: {
-      title: 'Great job, buddy 💪',
-      body: `Now give back to your body — your ${breakMinutes}-minute reset is ready.`,
+      title: T.notifTitle,
+      body: T.notifBody(breakMinutes),
       sound: true,
       data: { type: 'work-complete' },
     },
@@ -63,7 +66,7 @@ export default function FocusScreen() {
         if (params.workMinutes) {
           saveLastWorkMode({
             workMinutes: params.workMinutes,
-            modeLabel: params.modeLabel ?? 'Focus',
+            modeLabel: params.modeLabel ?? T.modeLabel(Number(params.workMinutes)),
           });
         }
         // Asks for notification permission on the first session.
@@ -100,15 +103,13 @@ export default function FocusScreen() {
         <FontAwesome name="child" size={44} color="#00FF88" />
 
         <Text className="text-neon-green font-mono text-xs tracking-widest pr-1 uppercase mt-6 mb-2">
-          // BREAK TIME
+          {T.breakTime}
         </Text>
         <Text className="text-white text-2xl font-bold text-center mb-2">
-          Deep work complete
+          {T.deepWorkComplete}
         </Text>
         <Text className="text-muted text-sm text-center mb-12">
-          Step away from the keyboard and grab your mat.{' '}
-          {breakPlan(breakMinutes).moves} moves, about {breakMinutes} minutes,
-          then back at it.
+          {T.breakBody(breakPlan(breakMinutes).moves, breakMinutes)}
         </Text>
 
         <Pressable
@@ -119,7 +120,7 @@ export default function FocusScreen() {
           <View className="flex-row items-center gap-3">
             <FontAwesome name="play" size={16} color="#0A0A0F" />
             <Text className="text-surface font-bold text-lg">
-              Start Recovery
+              {T.startRecovery}
             </Text>
           </View>
         </Pressable>
@@ -132,7 +133,7 @@ export default function FocusScreen() {
       <StatusBar barStyle="light-content" />
 
       <Text className="font-mono text-neon-green text-xs tracking-widest pr-1 uppercase mb-2">
-        {params.modeLabel ?? 'Focus'}
+        {params.workMinutes ? T.modeLabel(Number(params.workMinutes)) : (params.modeLabel ?? S.timer.focus)}
       </Text>
 
       <Text
@@ -141,7 +142,7 @@ export default function FocusScreen() {
           timer.phase === 'work' ? 'text-neon-green' : 'text-neon-red',
         )}
       >
-        {timer.phase === 'work' ? '// DEEP WORK' : '// BREAK'}
+        {timer.phase === 'work' ? T.phaseWork : T.phaseBreak}
       </Text>
 
       {/* SpaceMono needs ~1.48× its size in line height; Tailwind's text-8xl
@@ -149,7 +150,7 @@ export default function FocusScreen() {
       <Text
         className="font-mono text-white tracking-tighter mb-4"
         style={{ fontSize: 96, lineHeight: 144 }}
-        accessibilityLabel={`${Math.ceil(timer.remaining / 60)} minutes remaining`}
+        accessibilityLabel={T.remaining(Math.ceil(timer.remaining / 60))}
       >
         {timer.display}
       </Text>
@@ -168,7 +169,7 @@ export default function FocusScreen() {
         <Pressable
           onPress={handleAbort}
           accessibilityRole="button"
-          accessibilityLabel="End session"
+          accessibilityLabel={T.endSession}
           className="w-14 h-14 rounded-full border-2 border-surface-overlay items-center justify-center active:opacity-70"
         >
           <FontAwesome name="times" size={18} color="#8B93A7" />
@@ -177,7 +178,7 @@ export default function FocusScreen() {
         <Pressable
           onPress={handlePause}
           accessibilityRole="button"
-          accessibilityLabel={timer.isRunning ? 'Pause' : 'Resume'}
+          accessibilityLabel={timer.isRunning ? T.pause : T.resume}
           className={clsx(
             'w-20 h-20 rounded-full items-center justify-center active:opacity-80',
             timer.isRunning ? 'bg-surface-overlay' : 'bg-neon-green',
@@ -201,8 +202,7 @@ export default function FocusScreen() {
         >
           <FontAwesome name="bell-slash" size={14} color="#FFB800" />
           <Text className="flex-1 text-neon-amber text-xs">
-            Notifications are off — keep this screen open, or tap to turn
-            them on so the break can find you.
+            {T.notificationsOff}
           </Text>
         </Pressable>
       )}

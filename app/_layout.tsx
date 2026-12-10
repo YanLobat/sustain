@@ -16,6 +16,7 @@ import {
 import { getLastWorkMode } from '@/hooks/useLastWorkMode';
 import 'react-native-reanimated';
 import '../global.css';
+import { S } from '@/i18n';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -45,7 +46,7 @@ Notifications.setNotificationHandler({
 
 if (Platform.OS === 'android') {
   Notifications.setNotificationChannelAsync(TIMER_NOTIFICATION_CHANNEL, {
-    name: 'Session alerts',
+    name: S.focus.channelName,
     importance: Notifications.AndroidImportance.HIGH,
     sound: 'default',
   });

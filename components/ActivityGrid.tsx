@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { getTodayKey } from '@/hooks/useStreak';
+import { S } from '@/i18n';
 
 const WEEKS = 10;
 const DAYS = 7;
@@ -43,7 +44,7 @@ export function ActivityGrid({ activeDays, locked, onLockedPress }: ActivityGrid
     <View className="mb-8">
       <View className="flex-row items-center justify-between mb-3">
         <Text className="text-muted text-xs uppercase tracking-wider pr-1 font-mono">
-          Recovery Streak
+          {S.streak.title}
         </Text>
         {locked && (
           <View className="bg-neon-amber/20 rounded-full px-2 py-0.5">
@@ -61,9 +62,9 @@ export function ActivityGrid({ activeDays, locked, onLockedPress }: ActivityGrid
         <View style={{ opacity: locked ? 0.35 : 1 }}>
           <View className="flex-row justify-between mb-3">
             <Text className="text-white text-sm font-bold">
-              {totalDays} active day{totalDays === 1 ? '' : 's'}
+              {S.streak.activeDays(totalDays)}
             </Text>
-            <Text className="text-muted text-xs font-mono">last {WEEKS} weeks</Text>
+            <Text className="text-muted text-xs font-mono">{S.streak.lastWeeks(WEEKS)}</Text>
           </View>
 
           <View className="flex-row gap-1">
@@ -91,7 +92,7 @@ export function ActivityGrid({ activeDays, locked, onLockedPress }: ActivityGrid
           <View className="absolute inset-0 items-center justify-center">
             <FontAwesome name="lock" size={18} color="#8B93A7" />
             <Text className="text-muted text-xs font-mono mt-2">
-              Unlock streak tracking
+              {S.streak.unlock}
             </Text>
           </View>
         )}

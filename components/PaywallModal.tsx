@@ -11,6 +11,9 @@ import Purchases, { PURCHASES_ERROR_CODE } from 'react-native-purchases';
 import { usePurchases, PRODUCT_CATALOG } from '@/hooks/usePurchases';
 import { FREE_BREAK_MINUTES, FREE_WORK_MINUTES } from '@/constants/timer';
 import { EXERCISES, FREE_EXERCISES } from '@/constants/exercises';
+import { S } from '@/i18n';
+
+const T = S.paywall;
 
 interface PaywallModalProps {
   visible: boolean;
@@ -22,23 +25,18 @@ interface PaywallModalProps {
 
 const COPY = {
   default: {
-    title: 'Unlock Full Recovery',
-    body: 'Every exercise, every zone — one payment, no subscription.',
-    dismiss: 'Not now',
+    title: T.defaultTitle,
+    body: T.defaultBody,
+    dismiss: T.defaultDismiss,
   },
   intro: {
-    title: 'The basics are free. For good.',
-    body: `${FREE_WORK_MINUTES}-minute focus, ${FREE_BREAK_MINUTES}-minute breaks and ${FREE_EXERCISES.length} rotating exercises cost nothing, ever. Pro makes Sustain fit your day — one payment, no subscription.`,
-    dismiss: 'Continue with Free',
+    title: T.introTitle,
+    body: T.introBody(FREE_WORK_MINUTES, FREE_BREAK_MINUTES, FREE_EXERCISES.length),
+    dismiss: T.introDismiss,
   },
-} as const;
+};
 
-const PRO_FEATURES = [
-  'Custom timer — set your own focus and break length',
-  'Targeted zone breaks — pick Neck, Hips, or Full Body on demand',
-  `All ${EXERCISES.length} exercises — free rotates ${FREE_EXERCISES.length}`,
-  'Recovery streak tracking',
-];
+const PRO_FEATURES = T.features(EXERCISES.length, FREE_EXERCISES.length);
 
 /** RevenueCat reports a dismissed payment sheet as an error — that's not a failure. */
 function isUserCancelled(err: unknown): boolean {
@@ -59,14 +57,14 @@ function errorMessage(err: unknown): string {
   switch (e?.code) {
     case PURCHASES_ERROR_CODE.NETWORK_ERROR:
     case PURCHASES_ERROR_CODE.OFFLINE_CONNECTION_ERROR:
-      return 'No connection. Check your internet and try again.';
+      return T.errNetwork;
     case PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR:
-      return 'Your payment is pending approval. Pro unlocks as soon as it goes through.';
+      return T.errPending;
     case PURCHASES_ERROR_CODE.PURCHASE_NOT_ALLOWED_ERROR:
-      return 'Purchases are disabled on this device (check Screen Time restrictions).';
+      return T.errNotAllowed;
     default:
       // The code lets a support email (or a screenshot) pin down the cause.
-      return `Purchases are unavailable right now. Please try again later. (code ${e?.code ?? 'unknown'})`;
+      return T.errDefault(e?.code ?? 'unknown');
   }
 }
 
@@ -90,8 +88,8 @@ async function showError(title: string, err: unknown) {
     errorMessage(err),
     details && !__DEV__
       ? [
-          { text: 'Details', onPress: () => Alert.alert('Details', details) },
-          { text: 'OK', style: 'cancel' },
+          { text: T.details, onPress: () => Alert.alert(T.details, details) },
+          { text: T.ok, style: 'cancel' },
         ]
       : undefined,
   );
@@ -120,7 +118,7 @@ export function PaywallModal({ visible, onClose, context = 'default' }: PaywallM
       const result = await purchase(product.id);
       if (result.success) onClose();
     } catch (err) {
-      if (!isUserCancelled(err)) showError('Purchase failed', err);
+      if (!isUserCancelled(err)) showError(T.purchaseFailed, err);
     } finally {
       setLoading(false);
     }
@@ -131,13 +129,13 @@ export function PaywallModal({ visible, onClose, context = 'default' }: PaywallM
     try {
       const restored = await restore();
       if (restored) {
-        Alert.alert('Pro restored', 'Welcome back — everything is unlocked.');
+        Alert.alert(T.restoredTitle, T.restoredBody);
         onClose();
       } else {
-        Alert.alert('Nothing to restore', 'No previous Pro purchase was found for this account.');
+        Alert.alert(T.nothingTitle, T.nothingBody);
       }
     } catch (err) {
-      showError('Restore failed', err);
+      showError(T.restoreFailed, err);
     } finally {
       setLoading(false);
     }
@@ -180,18 +178,18 @@ export function PaywallModal({ visible, onClose, context = 'default' }: PaywallM
             <View className="flex-1">
               <View className="flex-row items-center gap-2">
                 <Text className="font-bold text-base text-neon-green">
-                  {product.label}
+                  {T.productLabel}
                 </Text>
-                {product.badge && (
+                {T.productBadge && (
                   <View className="bg-neon-green/20 rounded-full px-2 py-0.5">
                     <Text className="text-neon-green text-[10px] font-bold uppercase">
-                      {product.badge}
+                      {T.productBadge}
                     </Text>
                   </View>
                 )}
               </View>
               <Text className="text-muted text-xs mt-1">
-                {product.description}
+                {T.productDescription}
               </Text>
             </View>
             {lifetimePrice ? (
@@ -216,7 +214,7 @@ export function PaywallModal({ visible, onClose, context = 'default' }: PaywallM
               <ActivityIndicator color="#0A0A0F" />
             ) : (
               <Text className="text-surface font-bold text-base">
-                Upgrade to Pro
+                {T.upgrade}
               </Text>
             )}
           </Pressable>
@@ -231,7 +229,7 @@ export function PaywallModal({ visible, onClose, context = 'default' }: PaywallM
             accessibilityRole="button"
             className="items-center mt-1"
           >
-            <Text className="text-muted text-xs underline">Restore Purchases</Text>
+            <Text className="text-muted text-xs underline">{T.restore}</Text>
           </Pressable>
         </View>
       </View>

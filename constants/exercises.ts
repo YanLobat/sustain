@@ -1,5 +1,12 @@
 import { mmkv } from '@/stores/storage';
 import type { BreakSource, ExerciseZone, Tier } from '@/types';
+import { LANG } from '@/i18n';
+import {
+  ENCOURAGEMENTS_RU,
+  EXERCISES_RU,
+  ZONE_LABELS_RU,
+  ZONE_SUBTITLES_RU,
+} from '@/i18n/exercises.ru';
 
 /**
  * The 18 filmed exercises, mapped to the 3 anatomical zones they cover
@@ -20,19 +27,23 @@ export interface Exercise {
   source: number;
 }
 
-export const ZONE_LABELS: Record<ExerciseZone, string> = {
+const ZONE_LABELS_EN: Record<ExerciseZone, string> = {
   neck: 'Desk Neck & Upper Back',
   hips: 'Hip Decompress',
   core: 'Full Body Reboot',
 };
 
-export const ZONE_SUBTITLES: Record<ExerciseZone, string> = {
+const ZONE_SUBTITLES_EN: Record<ExerciseZone, string> = {
   neck: 'Unwind the neck, shoulders & thoracic spine',
   hips: 'Open up the hips after hours in a chair',
   core: 'Core stability + a mix of everything',
 };
 
-export const EXERCISES: Exercise[] = [
+export const ZONE_LABELS = LANG === 'ru' ? ZONE_LABELS_RU : ZONE_LABELS_EN;
+export const ZONE_SUBTITLES = LANG === 'ru' ? ZONE_SUBTITLES_RU : ZONE_SUBTITLES_EN;
+
+/** English source of truth (the website generator reads the cues from here). */
+const EXERCISES_EN: Exercise[] = [
   // Neck & Upper Back
   {
     id: 'IMG_5657', zone: 'neck', tier: 'free',
@@ -147,6 +158,10 @@ export const EXERCISES: Exercise[] = [
     source: require('../assets/videos/IMG_5663.mp4'),
   },
 ];
+
+/** Names and cues in the UI language (see i18n/). */
+export const EXERCISES: Exercise[] =
+  LANG === 'ru' ? EXERCISES_EN.map((e) => ({ ...e, ...EXERCISES_RU[e.id] })) : EXERCISES_EN;
 
 export const FREE_EXERCISES = EXERCISES.filter((e) => e.tier === 'free');
 
@@ -264,7 +279,7 @@ export function pickBreakVideos(
   return dealt.map((id) => byId.get(id)!);
 }
 
-export const ENCOURAGEMENTS: string[] = [
+const ENCOURAGEMENTS_EN: string[] = [
   "Nice work — your body just got a well-earned reset.",
   "That's the move. Small breaks, big compounding gains.",
   "Solid recovery rep. Back to it with a clearer head.",
@@ -274,6 +289,8 @@ export const ENCOURAGEMENTS: string[] = [
   "That's how sustainable careers are built — one break at a time.",
   "Nicely done. Fresh posture, fresh focus.",
 ];
+
+export const ENCOURAGEMENTS = LANG === 'ru' ? ENCOURAGEMENTS_RU : ENCOURAGEMENTS_EN;
 
 export function pickEncouragement(): string {
   return ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];

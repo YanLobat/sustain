@@ -6,6 +6,9 @@ import { pickEncouragement } from '@/constants/exercises';
 import { useStreak } from '@/hooks/useStreak';
 import { getLastWorkMode } from '@/hooks/useLastWorkMode';
 import { useReviewPrompt } from '@/hooks/useReviewPrompt';
+import { S } from '@/i18n';
+
+const T = S.breakComplete;
 
 export default function BreakCompleteScreen() {
   const router = useRouter();
@@ -45,11 +48,11 @@ export default function BreakCompleteScreen() {
       </View>
 
       <Text className="font-mono text-neon-green text-xs tracking-widest pr-1 uppercase mb-3">
-        // RECOVERY COMPLETE
+        {T.label}
       </Text>
 
       <Text className="text-white text-2xl font-bold text-center mb-3">
-        Great job
+        {T.title}
       </Text>
 
       <Text className="text-muted text-base text-center mb-12 leading-6">
@@ -65,13 +68,13 @@ export default function BreakCompleteScreen() {
             <View className="flex-row items-center gap-3">
               <FontAwesome name="bolt" size={16} color="#0A0A0F" />
               <Text className="text-surface font-bold text-lg">
-                Back to Work — {lastWorkMode.workMinutes} min
+                {T.backToWork(Number(lastWorkMode.workMinutes))}
               </Text>
             </View>
           </Pressable>
           <Pressable onPress={handleDashboard}>
             <Text className="text-muted text-sm underline">
-              Or just go to the dashboard
+              {T.orDashboard}
             </Text>
           </Pressable>
         </>
@@ -83,7 +86,7 @@ export default function BreakCompleteScreen() {
           <View className="flex-row items-center gap-3">
             <FontAwesome name="arrow-left" size={16} color="#0A0A0F" />
             <Text className="text-surface font-bold text-lg">
-              Back to Dashboard
+              {T.backToDashboard}
             </Text>
           </View>
         </Pressable>

@@ -8,6 +8,9 @@ import {
   breakPlan,
   type TimerSettings,
 } from '@/constants/timer';
+import { S } from '@/i18n';
+
+const T = S.timer;
 
 interface TimerSetupProps {
   isPro: boolean;
@@ -38,14 +41,14 @@ function Stepper({ label, value, hint, range, onChange }: StepperProps) {
           disabled={!canDec}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel={`Decrease ${label}`}
+          accessibilityLabel={T.decrease(label)}
           className={clsx('w-9 h-9 rounded-full items-center justify-center bg-surface-overlay', !canDec && 'opacity-30')}
         >
           <FontAwesome name="minus" size={12} color="#FFFFFF" />
         </Pressable>
         <Text
           className="text-white font-mono text-2xl"
-          accessibilityLabel={`${label} ${value} minutes`}
+          accessibilityLabel={T.valueLabel(label, value)}
         >
           {value}
         </Text>
@@ -54,13 +57,13 @@ function Stepper({ label, value, hint, range, onChange }: StepperProps) {
           disabled={!canInc}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel={`Increase ${label}`}
+          accessibilityLabel={T.increase(label)}
           className={clsx('w-9 h-9 rounded-full items-center justify-center bg-surface-overlay', !canInc && 'opacity-30')}
         >
           <FontAwesome name="plus" size={12} color="#FFFFFF" />
         </Pressable>
       </View>
-      <Text className="text-muted text-[10px] mt-1">min · {hint}</Text>
+      <Text className="text-muted text-[10px] mt-1">{T.minHint(hint)}</Text>
     </View>
   );
 }
@@ -73,7 +76,7 @@ export function TimerSetup({ isPro, settings, onChange, onLockedPress }: TimerSe
     <View className="mb-6">
       <View className="flex-row items-center justify-between mb-3">
         <Text className="text-muted text-xs uppercase tracking-wider pr-1 font-mono">
-          Your Session
+          {T.yourSession}
         </Text>
         {!isPro && (
           <Pressable
@@ -83,7 +86,7 @@ export function TimerSetup({ isPro, settings, onChange, onLockedPress }: TimerSe
           >
             <FontAwesome name="lock" size={10} color="#FFB800" />
             <Text className="text-neon-amber text-[10px] font-bold uppercase tracking-wider">
-              Custom timer · Pro
+              {T.customPro}
             </Text>
           </Pressable>
         )}
@@ -92,16 +95,16 @@ export function TimerSetup({ isPro, settings, onChange, onLockedPress }: TimerSe
       {isPro ? (
         <View className="flex-row gap-2">
           <Stepper
-            label="Focus"
+            label={T.focus}
             value={settings.workMinutes}
-            hint="deep work"
+            hint={T.deepWork}
             range={WORK_MINUTES}
             onChange={(workMinutes) => onChange({ ...settings, workMinutes })}
           />
           <Stepper
-            label="Break"
+            label={T.break}
             value={settings.breakMinutes}
-            hint={`${plan.moves} moves × ${plan.secondsPerMove}s`}
+            hint={T.movesHint(plan.moves, plan.secondsPerMove)}
             range={BREAK_MINUTES}
             onChange={(breakMinutes) => onChange({ ...settings, breakMinutes })}
           />
@@ -110,10 +113,10 @@ export function TimerSetup({ isPro, settings, onChange, onLockedPress }: TimerSe
         <View className="flex-row items-center rounded-xl p-4 border-2 border-neon-green bg-neon-green/10">
           <View className="flex-1">
             <Text className="text-white font-bold text-base">
-              {settings.workMinutes} min focus
+              {T.freeTitle(settings.workMinutes)}
             </Text>
             <Text className="text-muted text-xs mt-0.5">
-              then a {settings.breakMinutes}-minute reset · {plan.moves} moves
+              {T.freeSub(settings.breakMinutes, plan.moves)}
             </Text>
           </View>
           <FontAwesome name="clock-o" size={22} color="#00FF88" />

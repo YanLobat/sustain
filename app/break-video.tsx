@@ -6,6 +6,9 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { useKeepAwake } from 'expo-keep-awake';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { pickBreakVideos, ZONE_LABELS } from '@/constants/exercises';
+import { S } from '@/i18n';
+
+const T = S.breakVideo;
 import { breakPlan, FREE_BREAK_MINUTES, getTimerSettings } from '@/constants/timer';
 import { useProStore } from '@/stores/useProStore';
 import { useBreakCues } from '@/hooks/useBreakCues';
@@ -155,7 +158,7 @@ export default function BreakVideoScreen() {
           className="flex-1 items-start justify-center"
           onPress={handleSeekBack}
           accessibilityRole="button"
-          accessibilityLabel={`Rewind ${SEEK_SECONDS} seconds`}
+          accessibilityLabel={T.rewind(SEEK_SECONDS)}
         >
           {seekFlash === 'back' && (
             <View className="ml-6 items-center bg-black/80 rounded-full w-16 h-16 justify-center">
@@ -169,7 +172,7 @@ export default function BreakVideoScreen() {
           className="flex-1 items-center justify-center"
           onPress={handleTogglePlay}
           accessibilityRole="button"
-          accessibilityLabel={isPlaying ? 'Pause exercise' : 'Resume exercise'}
+          accessibilityLabel={isPlaying ? T.pauseExercise : T.resumeExercise}
         >
           {!isPlaying && (
             <View className="w-16 h-16 rounded-full bg-black/80 items-center justify-center">
@@ -182,7 +185,7 @@ export default function BreakVideoScreen() {
           className="flex-1 items-end justify-center"
           onPress={handleSeekForward}
           accessibilityRole="button"
-          accessibilityLabel={`Skip ahead ${SEEK_SECONDS} seconds`}
+          accessibilityLabel={T.skipAhead(SEEK_SECONDS)}
         >
           {seekFlash === 'forward' && (
             <View className="mr-6 items-center bg-black/80 rounded-full w-16 h-16 justify-center">
@@ -209,7 +212,7 @@ export default function BreakVideoScreen() {
         <View
           className="flex-row items-center gap-3"
           accessible
-          accessibilityLabel={`Exercise ${index + 1} of ${videos.length}, ${secondsLeft} seconds left`}
+          accessibilityLabel={T.progress(index + 1, videos.length, secondsLeft)}
         >
           <View className="flex-1 flex-row items-center gap-1.5">
             {videos.map((_, i) => (
@@ -238,7 +241,7 @@ export default function BreakVideoScreen() {
       <Pressable
         onPress={handleExit}
         accessibilityRole="button"
-        accessibilityLabel="End break"
+        accessibilityLabel={T.endBreak}
         className="absolute right-5 w-10 h-10 rounded-full bg-black/80 items-center justify-center"
         style={{ top: insets.top + 8 }}
       >
@@ -257,7 +260,7 @@ export default function BreakVideoScreen() {
         >
           <View className="flex-row items-center gap-3">
             <Text className="text-surface font-bold text-base">
-              {isLast ? 'Finish' : 'Next Exercise'}
+              {isLast ? T.finish : T.next}
             </Text>
             <FontAwesome
               name={isLast ? 'check' : 'arrow-right'}

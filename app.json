@@ -19,7 +19,12 @@
       "supportsTablet": false,
       "buildNumber": "21",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": [
+          "en",
+          "ru"
+        ]
       },
       "bundleIdentifier": "com.yanlavryushev.sustain"
     },

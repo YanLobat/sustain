@@ -7,6 +7,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { clsx } from 'clsx';
 import { EXERCISES } from '@/constants/exercises';
 import { FREE_BREAK_MINUTES, FREE_WORK_MINUTES, breakPlan } from '@/constants/timer';
+import { S } from '@/i18n';
 
 interface OnboardingProps {
   /** `tryNow` — the user picked "start my first reset" on the last step. */
@@ -19,28 +20,29 @@ const CLIP_ASPECT = 1280 / 720;
 const CLIP_FOCUS_Y = 0.66;
 const MOVES = breakPlan(FREE_BREAK_MINUTES).moves;
 
+const T = S.onboarding;
 const STEPS = [
   {
-    title: 'Let your body play again',
-    body: `Focus for ${FREE_WORK_MINUTES} minutes. Move for ${FREE_BREAK_MINUTES}. Repeat. Small flows for big glows.`,
-    cta: 'Continue',
+    title: T.step1Title,
+    body: T.step1Body(FREE_WORK_MINUTES, FREE_BREAK_MINUTES),
+    cta: T.continue,
   },
   {
-    title: 'Real mobility, on the floor',
-    body: `${MOVES} follow-along moves per break. Grab a mat and a bit of space — a chime tells you when to switch.`,
-    cta: 'Continue',
+    title: T.step2Title,
+    body: T.step2Body(MOVES),
+    cta: T.continue,
   },
   {
-    title: "We'll tell you when it's time",
-    body: 'When your focus session ends, a notification takes you straight to your break. That is all we use notifications for.',
-    cta: 'Continue',
+    title: T.step3Title,
+    body: T.step3Body,
+    cta: T.continue,
   },
   {
-    title: 'Feel it first',
-    body: `No timer needed. Take a ${FREE_BREAK_MINUTES}-minute reset now and see what every break is like.`,
-    cta: 'Start my first reset',
+    title: T.step4Title,
+    body: T.step4Body(FREE_BREAK_MINUTES),
+    cta: T.step4Cta,
   },
-] as const;
+];
 
 const NOTIFICATIONS_STEP = 2;
 
@@ -49,12 +51,12 @@ function CycleVisual() {
     <View className="flex-row items-center justify-center gap-5">
       <View className="w-28 h-28 rounded-full border-2 border-surface-overlay items-center justify-center">
         <Text className="text-white text-4xl font-bold">{FREE_WORK_MINUTES}</Text>
-        <Text className="text-muted text-xs">min focus</Text>
+        <Text className="text-muted text-xs">{T.minFocus}</Text>
       </View>
       <FontAwesome name="long-arrow-right" size={22} color="#8B93A7" />
       <View className="w-28 h-28 rounded-full border-2 border-neon-green bg-neon-green/10 items-center justify-center">
         <Text className="text-neon-green text-4xl font-bold">{FREE_BREAK_MINUTES}</Text>
-        <Text className="text-neon-green text-xs">min move</Text>
+        <Text className="text-neon-green text-xs">{T.minMove}</Text>
       </View>
     </View>
   );
@@ -150,7 +152,7 @@ export function Onboarding({ onDone }: OnboardingProps) {
               forward is the system prompt itself — so no Skip on that step. */}
           {!isLast && !isNotifications && (
             <Pressable onPress={() => onDone(false)} hitSlop={12} accessibilityRole="button">
-              <Text className="text-muted text-sm">Skip</Text>
+              <Text className="text-muted text-sm">{T.skip}</Text>
             </Pressable>
           )}
         </View>
@@ -167,10 +169,7 @@ export function Onboarding({ onDone }: OnboardingProps) {
           <Text className="text-white text-2xl font-bold mb-3">{title}</Text>
           <Text className="text-muted text-base leading-6">{body}</Text>
           {step === 1 && (
-            <Text className="text-muted text-xs leading-4 mt-3">
-              Sustain is not medical advice. If a movement causes pain, stop and
-              check with a physiotherapist or doctor.
-            </Text>
+            <Text className="text-muted text-xs leading-4 mt-3">{S.disclaimer}</Text>
           )}
         </View>
 
@@ -185,7 +184,7 @@ export function Onboarding({ onDone }: OnboardingProps) {
         <View className="h-10 items-center justify-center">
           {isLast && (
             <Pressable onPress={() => onDone(false)} hitSlop={12} accessibilityRole="button">
-              <Text className="text-muted text-sm underline">Go to the dashboard</Text>
+              <Text className="text-muted text-sm underline">{T.goToDashboard}</Text>
             </Pressable>
           )}
         </View>

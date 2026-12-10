@@ -5,7 +5,8 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { clsx } from 'clsx';
-import { ZONE_LABELS, ZONE_SUBTITLES } from '@/constants/exercises';
+import { EXERCISES, ZONE_LABELS, ZONE_SUBTITLES } from '@/constants/exercises';
+import { S } from '@/i18n';
 import {
   FREE_BREAK_MINUTES,
   getCustomTimer,
@@ -24,6 +25,7 @@ import { getCompletionCount, getStreakDates, getTodayCount } from '@/hooks/useSt
 import type { ExerciseZone } from '@/types';
 
 const ZONE_ORDER: ExerciseZone[] = ['neck', 'hips', 'core'];
+const T = S.dashboard;
 
 function loadStats() {
   return {
@@ -77,7 +79,7 @@ export default function DashboardScreen() {
       pathname: '/focus',
       params: {
         workMinutes: String(settings.workMinutes),
-        modeLabel: `${settings.workMinutes}-min focus`,
+        modeLabel: S.focus.modeLabel(settings.workMinutes),
       },
     });
   };
@@ -138,7 +140,7 @@ export default function DashboardScreen() {
             <View className="flex-row items-center gap-1.5 bg-surface-overlay rounded-full px-3 py-1">
               <FontAwesome name="check-circle" size={10} color="#00FF88" />
               <Text className="text-white text-xs font-mono">
-                {stats.todayCount} today
+                {T.today(stats.todayCount)}
               </Text>
             </View>
           </View>
@@ -153,10 +155,10 @@ export default function DashboardScreen() {
           >
             <View className="flex-1">
               <Text className="text-white font-bold text-base">
-                New here? Try a {FREE_BREAK_MINUTES}-minute reset now
+                {T.tryTitle(FREE_BREAK_MINUTES)}
               </Text>
               <Text className="text-muted text-xs mt-1">
-                Three follow-along moves on the floor — this is what every break looks like.
+                {T.tryBody}
               </Text>
             </View>
             <FontAwesome name="play-circle" size={28} color="#00FF88" />
@@ -179,11 +181,11 @@ export default function DashboardScreen() {
           <View className="flex-row items-center gap-3">
             <FontAwesome name="play" size={16} color="#0A0A0F" />
             <Text className="text-surface font-bold text-lg">
-              Start Focus
+              {T.startFocus}
             </Text>
           </View>
           <Text className="text-surface/60 text-xs mt-1 font-mono">
-            {settings.workMinutes} min deep work → {settings.breakMinutes}-min reset
+            {T.startSub(settings.workMinutes, settings.breakMinutes)}
           </Text>
         </Pressable>
 
@@ -191,7 +193,7 @@ export default function DashboardScreen() {
         <View className="mb-4">
           <View className="flex-row items-center justify-between mb-1">
             <Text className="text-muted text-xs uppercase tracking-wider pr-1 font-mono">
-              Quick Targeted Relief
+              {T.quickRelief}
             </Text>
             {!isPro && (
               <View className="bg-neon-amber/20 rounded-full px-2 py-0.5">
@@ -202,7 +204,7 @@ export default function DashboardScreen() {
             )}
           </View>
           <Text className="text-muted/70 text-xs mb-4">
-            Stiff right now? Skip the timer — jump straight to a zone.
+            {T.quickReliefSub}
           </Text>
         </View>
 
@@ -278,12 +280,10 @@ export default function DashboardScreen() {
           />
           <View className="flex-1 ml-3">
             <Text className="text-white font-bold text-sm">
-              {isPro ? 'Sustain Pro · Lifetime' : 'Free plan'}
+              {isPro ? T.proPlan : T.freePlan}
             </Text>
             <Text className="text-muted text-xs mt-0.5">
-              {isPro
-                ? 'Every exercise and zone is unlocked. Thank you!'
-                : 'Unlock all 18 exercises, zone breaks and streaks — or restore a purchase.'}
+              {isPro ? T.proPlanSub : T.freePlanSub(EXERCISES.length)}
             </Text>
           </View>
           {!isPro && <FontAwesome name="chevron-right" size={14} color="#8B93A7" />}
@@ -291,19 +291,18 @@ export default function DashboardScreen() {
 
         <View className="flex-row justify-center gap-6 mb-4">
           <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} accessibilityRole="link">
-            <Text className="text-muted text-xs underline">Privacy Policy</Text>
+            <Text className="text-muted text-xs underline">{T.privacy}</Text>
           </Pressable>
           <Pressable
             onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Sustain`)}
             accessibilityRole="link"
           >
-            <Text className="text-muted text-xs underline">Contact</Text>
+            <Text className="text-muted text-xs underline">{T.contact}</Text>
           </Pressable>
         </View>
 
         <Text className="text-muted/70 text-[11px] leading-4 text-center">
-          Sustain is not medical advice. If a movement causes pain, stop and
-          check with a physiotherapist or doctor.
+          {S.disclaimer}
         </Text>
 
         {/* Dev Toggle (only in __DEV__) */}
